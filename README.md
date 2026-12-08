@@ -6,21 +6,15 @@
 
 ## Table of Contents
 
-1. [Introduction and Scope](#1-introduction-and-scope)
-2. [Top 25 OSINT Concepts](#2-top-25-osint-concepts)
-3. [Best Websites and Online Tools](#3-best-websites-and-online-tools)
-4. [50 AI Prompt Templates: World, Weather, and Space Events](#4-50-ai-prompt-templates-world-weather-and-space-events)
-5. [50 AI Prompt Templates: Technology and Capability Developments](#5-50-ai-prompt-templates-technology-and-capability-developments)
-6. [50 AI Prompt Templates: News and Claims on Social Media](#6-50-ai-prompt-templates-news-and-claims-on-social-media)
-   - 6.1 Finding What Is Trending and What People Are Discussing (1-10)
-   - 6.2 Extracting and Fact-Checking Claims (11-22)
-   - 6.3 Source, Account, and Network Analysis (23-31)
-   - 6.4 Media and Event Verification (32-38)
-   - 6.5 Narrative, Sentiment, and Impact Analysis (39-45)
-   - 6.6 Monitoring, Workflow, and Reporting (46-50)
-7. [50 Pieces of Wisdom for Practicing OSINT](#7-50-pieces-of-wisdom-for-practicing-osint)
-8. [Guidelines for Developing OSINT AI Agents](#8-guidelines-for-developing-osint-ai-agents)
-9. [Appendix: Quick-Start Workflow and Checklists](#9-appendix-quick-start-workflow-and-checklists)
+- [1. Introduction and Scope](#1-introduction-and-scope)
+- [2. Top 25 OSINT Concepts](#2-top-25-osint-concepts)
+- [3. Best Websites and Online Tools](#3-best-websites-and-online-tools)
+- [4. 50 AI Prompt Templates: World, Weather, and Space Events](#4-50-ai-prompt-templates-world-weather-and-space-events)
+- [5. 50 AI Prompt Templates: Technology and Capability Developments](#5-50-ai-prompt-templates-technology-and-capability-developments)
+- [6. 50 AI Prompt Templates: News and Claims on Social Media](#6-50-ai-prompt-templates-news-and-claims-on-social-media)
+- [7. 50 Pieces of Wisdom for Practicing OSINT](#7-50-pieces-of-wisdom-for-practicing-osint)
+- [8. Guidelines for Developing OSINT AI Agents](#8-guidelines-for-developing-osint-ai-agents)
+- [9. Appendix: Quick-Start Workflow and Checklists](#9-appendix-quick-start-workflow-and-checklists)
 
 ---
 
