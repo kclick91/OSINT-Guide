@@ -11,9 +11,16 @@
 3. [Best Websites and Online Tools](#3-best-websites-and-online-tools)
 4. [50 AI Prompt Templates: World, Weather, and Space Events](#4-50-ai-prompt-templates-world-weather-and-space-events)
 5. [50 AI Prompt Templates: Technology and Capability Developments](#5-50-ai-prompt-templates-technology-and-capability-developments)
-6. [50 Pieces of Wisdom for Practicing OSINT](#6-50-pieces-of-wisdom-for-practicing-osint)
-7. [Guidelines for Developing OSINT AI Agents](#7-guidelines-for-developing-osint-ai-agents)
-8. [Appendix: Quick-Start Workflow and Checklists](#8-appendix-quick-start-workflow-and-checklists)
+6. [50 AI Prompt Templates: News and Claims on Social Media](#6-50-ai-prompt-templates-news-and-claims-on-social-media)
+   - 6.1 Finding What Is Trending and What People Are Discussing (1-10)
+   - 6.2 Extracting and Fact-Checking Claims (11-22)
+   - 6.3 Source, Account, and Network Analysis (23-31)
+   - 6.4 Media and Event Verification (32-38)
+   - 6.5 Narrative, Sentiment, and Impact Analysis (39-45)
+   - 6.6 Monitoring, Workflow, and Reporting (46-50)
+7. [50 Pieces of Wisdom for Practicing OSINT](#7-50-pieces-of-wisdom-for-practicing-osint)
+8. [Guidelines for Developing OSINT AI Agents](#8-guidelines-for-developing-osint-ai-agents)
+9. [Appendix: Quick-Start Workflow and Checklists](#9-appendix-quick-start-workflow-and-checklists)
 
 ---
 
@@ -382,7 +389,89 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 
 ---
 
-## 6. 50 Pieces of Wisdom for Practicing OSINT
+## 6. 50 AI Prompt Templates: News and Claims on Social Media
+
+**How to use:** Social platforms restrict scraping and many have limited or paid research access, so an AI model usually cannot see live feeds on its own. Choose the approach that fits your setup:
+
+- **With browsing/search tools:** Tell the AI to search public posts, news, and fact-check sites directly.
+- **With exported data:** Paste in posts, links, transcripts, or a CSV from an official platform API or research tool, and tell the AI to analyze only what you supplied.
+- **Manual hybrid:** Gather samples yourself (with screenshots, URLs, and timestamps), then use the AI to organize, compare, and critique them.
+
+Key cautions: **engagement is not truth** (likes, shares, and views measure attention, not accuracy), **trending lists are shaped by algorithms and by coordinated groups**, and **a sample of posts is not public opinion**. Stay within platform terms of service, and focus on narratives, claims, and public accounts rather than profiling private individuals.
+
+> *Footer (reuse): Quote or link each post you rely on, with platform, account type, date/time (with time zone), and engagement figures if available. Separate what was *claimed* from what is *verified*. Rate each claim as Supported / Partly supported / Unsupported / Contradicted / Unverifiable, with reasoning and confidence. State your sample size, how it was gathered, and how it may be biased.*
+
+### 6.1 Finding What Is Trending and What People Are Discussing (Prompts 1-10)
+
+1. **Top stories right now:** "Based on [the posts/links I provided OR a search of public posts on PLATFORM(S)] from [DATE RANGE], identify the 10 news stories generating the most discussion. For each, give a one-sentence summary, estimated volume or engagement (with how you measured it), and the main sub-topics people are debating."
+2. **Cross-platform comparison:** "Compare what is being discussed about [TOPIC/EVENT] on [PLATFORM A], [PLATFORM B], and [PLATFORM C]. Which angles, claims, and emotions dominate on each, and why might the audiences differ?"
+3. **Rising versus established:** "From this set of posts [PASTE/ATTACH], separate topics that are *newly spiking* from those with *sustained* discussion. Describe the evidence for each classification (timestamps, growth pattern)."
+4. **Story origin trace:** "For the story '[HEADLINE/CLAIM]', find the earliest public post or article you can locate, then outline how it spread: first amplifiers, key influencers or outlets, and when it crossed into mainstream coverage."
+5. **Geography of attention:** "Which countries or regions are most engaged with [TOPIC] on social media, based on language, hashtags, location mentions, and local outlets cited? List caveats about location inference."
+6. **Hashtag and keyword mapping:** "List the hashtags, phrases, and keywords most associated with [EVENT]. Group them by stance (supportive, opposed, neutral, humorous), and flag any that look coordinated or newly created."
+7. **Who is talking:** "Characterize the *types* of accounts driving discussion on [TOPIC] (news outlets, officials, experts, activists, anonymous accounts, bots-suspected). Do not identify private individuals; use account categories and public figures only."
+8. **Local-to-global spread:** "Identify stories that began in local or regional media or community accounts in [REGION] and then spread internationally on social media. Provide the sequence and amplifiers."
+9. **Overlooked stories:** "Find news stories that have significant coverage in traditional outlets but low social media engagement, and the reverse (high social buzz but little reliable coverage). Explain possible reasons."
+10. **Daily briefing:** "Produce a morning brief of the top 7 social-media-driven news stories for [DATE], each with: what is being said, what is confirmed, what is disputed, and what to watch next."
+
+### 6.2 Extracting and Fact-Checking Claims (Prompts 11-22)
+
+11. **Major claims extraction:** "Read these posts about [EVENT] [PASTE/LINKS]. List the major factual claims being made, group duplicates, and rank them by how often they appear. Then evaluate each claim's truth against reliable sources, using the rating scale in the footer."
+12. **Single-claim deep check:** "Fact-check this claim: '[CLAIM]'. Find the primary source, the earliest appearance, supporting and contradicting evidence, expert and official statements, and published fact-checks. Provide a verdict and confidence."
+13. **Quote verification:** "Verify whether [PERSON/ORGANIZATION] actually said '[QUOTE]'. Look for the original video, transcript, document, or interview. Note if the quote is altered, truncated, out of context, or fabricated."
+14. **Statistic check:** "Evaluate this statistic circulating online: '[STAT]'. Trace it to the original dataset or report, check the definitions, date, and geography, and say whether the social post represents it accurately."
+15. **Out-of-context detection:** "This post says [DESCRIPTION OF POST AND CLAIM]. Determine whether the underlying content (image, video, quote, document) is real but being used out of context. Identify the original context."
+16. **Old content, new event:** "Check whether the images or videos shared as showing [CURRENT EVENT] actually come from an earlier time or place. Provide the original source and date for each item."
+17. **Fact-check aggregation:** "Search IFCN-signatory and other established fact-checking organizations (e.g., AP, Reuters, AFP, Snopes, PolitiFact, FactCheck.org, Full Fact, Africa Check, Boom, Maldita) for existing checks on [TOPIC/CLAIM]. Summarize their findings and note any disagreements."
+18. **Claim ladder:** "Break the narrative '[NARRATIVE]' into its component claims. For each, mark whether it is verifiable, which are verified, which are opinion, and which depend on unverifiable assumptions."
+19. **Rumor tracker:** "List the unverified rumors currently circulating about [EVENT/PERSON/ORGANIZATION]. For each, give the status (confirmed, debunked, unresolved), the best available evidence, and who has addressed it officially."
+20. **Official statement comparison:** "Compare the claims in these social posts about [EVENT] with the official statements from [GOVERNMENT/COMPANY/AGENCY]. Highlight where they match, conflict, or go beyond what officials said."
+21. **Document authenticity:** "Assess the authenticity of this document, letter, or screenshot being shared online [DESCRIBE/ATTACH]: formatting, language, metadata, institutional conventions, and any confirmation or denial from the supposed issuer."
+22. **Evidence-grade summary:** "For the top 10 claims about [EVENT], create a table: claim, who made it, evidence offered, independent verification, rating, and confidence."
+
+### 6.3 Source, Account, and Network Analysis (Prompts 23-31)
+
+23. **Source credibility profile:** "Profile the public reliability of [OUTLET/ACCOUNT/WEBSITE]: ownership, funding, editorial standards, correction history, past fact-check ratings, and known biases (use sources like MBFC, NewsGuard, or academic assessments, noting their limits)."
+24. **Amplifier analysis:** "Identify the public accounts and outlets that most amplified [STORY/CLAIM]. Categorize them (official, media, partisan commentary, anonymous, satellite/aggregator) and describe their typical reliability."
+25. **Coordination indicators:** "Look at these posts [PASTE/DATA] for signs of coordinated inauthentic behavior: near-identical text, synchronized timing, new accounts, repeated link patterns, or shared infrastructure. List what you see and the alternative innocent explanations."
+26. **Bot-likelihood caution:** "Explain which behavioral indicators in this dataset might suggest automation (posting frequency, account age, repetition, network structure). State clearly that these are indicators, not proof, and avoid labeling specific individuals as bots."
+27. **Narrative laundering:** "Trace how a claim moved from fringe sources to mainstream attention for [NARRATIVE]. Identify the 'laundering' steps (anonymous post, blog, aggregator, influencer, news mention)."
+28. **State-linked media check:** "Identify whether the outlets or accounts promoting [STORY] are state-affiliated, state-funded, or otherwise labeled by platforms or researchers. Cite the labeling source."
+29. **Link and domain analysis:** "Analyze the websites linked in these posts [LIST]. For each domain, note age, ownership (if public), reputation, and whether it appears in fact-check or disinformation research databases."
+30. **Influencer versus expert:** "For the voices shaping the discussion of [TOPIC], distinguish credentialed experts, journalists on the ground, official sources, and general commentators. Evaluate who has direct knowledge versus who is repeating others."
+31. **Community and echo chamber mapping:** "Describe the distinct communities discussing [TOPIC] and how their framing differs. Identify the media sources each community relies on most and where the communities overlap."
+
+### 6.4 Media and Event Verification (Prompts 32-38)
+
+32. **Video verification plan:** "Here is a viral video of [EVENT] [DESCRIBE/LINK]. Give me a verification plan: reverse search keyframes, find the original uploader, geolocation clues to check, chronolocation clues, audio checks, and corroborating footage to look for."
+33. **Geolocation help:** "From this description of an image [LANDMARKS, SIGNS, TERRAIN, ARCHITECTURE, LANGUAGE, VEHICLES], propose candidate locations, rank them by likelihood, and tell me what additional evidence would confirm or eliminate each."
+34. **Chronolocation help:** "Using these clues [WEATHER, SHADOWS, SEASON, CLOTHING, EVENTS, CONSTRUCTION STAGE], estimate when this media was likely captured and list the independent records (weather archives, sun calculators, imagery) I should check."
+35. **AI-generated media triage:** "List the visual and audio red flags and provenance checks to evaluate whether this image/video/audio of [SUBJECT] is AI-generated or manipulated. Emphasize that detection tools are unreliable and that origin and corroboration matter most."
+36. **Eyewitness corroboration:** "I have [N] posts from different people at [LOCATION] during [EVENT]. Help me compare them for consistency in time, direction, sound, and visible details, and identify which accounts are independent."
+37. **Breaking-news caution list:** "For the breaking event [EVENT], list the claims that are early, single-source, or likely to be revised. Suggest what to avoid repeating until confirmed, and what official channels to watch."
+38. **Cross-check with open data:** "Suggest data sources I can use to test claims about [EVENT] (satellite imagery, ADS-B/AIS, weather records, seismic data, FIRMS, official notices) and how each could confirm or contradict the social posts."
+
+### 6.5 Narrative, Sentiment, and Impact Analysis (Prompts 39-45)
+
+39. **Narrative inventory:** "Identify the 5-8 main narratives about [TOPIC] in this set of posts. For each, give the core message, supporting claims, emotional tone, and who promotes it."
+40. **Sentiment with caveats:** "Estimate the overall sentiment about [TOPIC/ORGANIZATION] in this sample [PASTE/DATA]. Break it down by community, and explain the limits: sarcasm, language variation, non-representative sampling, and platform skew."
+41. **Emotion and framing analysis:** "Analyze how posts frame [EVENT]: victims and villains, urgency, moral language, and calls to action. Identify framing techniques that could be driving shares more than facts."
+42. **Misinformation themes:** "Identify recurring false or misleading themes related to [TOPIC] and the evidence that rebuts each. Organize them for a public-facing 'myths versus facts' brief."
+43. **Real-world impact check:** "Assess whether discussion of [EVENT/CLAIM] on social media is connected to real-world effects (protests, market moves, policy statements, harassment, safety risks). Show evidence and avoid assuming causation."
+44. **Reaction to official actions:** "Summarize how the public and media on social platforms reacted to [ANNOUNCEMENT/POLICY/INCIDENT] within [TIMEFRAME], including positive, negative, and confused reactions, and key questions the public raised."
+45. **Public question mining:** "From these posts and comments, extract the questions people are asking most about [EVENT/TOPIC]. Group them and note which have reliable answers and which remain unknown."
+
+### 6.6 Monitoring, Workflow, and Reporting (Prompts 46-50)
+
+46. **Monitoring plan:** "Design a social-media monitoring plan for [TOPIC/EVENT/ORGANIZATION]: keywords and languages, platforms, accounts to watch (public and official), alert thresholds, verification steps, and a daily/weekly reporting cadence. Include privacy and terms-of-service considerations."
+47. **Boolean query builder:** "Write Boolean search queries to monitor [TOPIC] across [PLATFORMS], including synonyms, common misspellings, hashtags, multiple languages ([LIST]), and exclusion terms to reduce noise."
+48. **Misinformation incident report:** "Using these materials [PASTE], draft an incident report: summary, timeline, primary claims, evidence assessments, spread analysis, harms or risks, recommended responses, and open questions, with confidence levels."
+49. **Red-team my conclusion:** "Here is my assessment of what happened and what people believe: [SUMMARY]. Challenge it. What biases (sampling, platform, language, confirmation) might I have, what alternative explanations exist, and what additional collection would test them?"
+50. **Public-facing explainer:** "Write a clear, neutral, 300-word explainer for non-experts on '[VIRAL CLAIM]': what is being claimed, what is known, what is not known, how we checked, and what to look for next. Include source links and avoid repeating the false claim in the headline."
+
+---
+
+## 7. 50 Pieces of Wisdom for Practicing OSINT
 
 ### Mindset and Method
 1. **Start with the question, not the tool.** Define what decision your work supports.
@@ -446,11 +535,11 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 
 ---
 
-## 7. Guidelines for Developing OSINT AI Agents
+## 8. Guidelines for Developing OSINT AI Agents
 
 An OSINT AI agent is a system (typically an LLM plus tools, memory, and workflow logic) that plans collection, retrieves public information, processes it, and produces analyzed, sourced outputs. The aim is to speed up the *human analyst*, not to replace judgment.
 
-### 7.1 Design Principles
+### 8.1 Design Principles
 1. **Human-in-the-loop by default.** Require analyst approval for consequential steps (publishing, escalating, contacting anyone, high-confidence attribution).
 2. **Evidence-first outputs.** Every claim must link to a source, with retrieval date and an excerpt or archived copy.
 3. **Calibrated uncertainty.** Agents should output confidence levels and explicitly list unknowns and conflicts.
@@ -459,7 +548,7 @@ An OSINT AI agent is a system (typically an LLM plus tools, memory, and workflow
 6. **Least privilege.** Give the agent only the tools and credentials it needs; read-only wherever possible.
 7. **Fail safe.** When unsure, the agent should say so, ask for clarification, or stop, rather than fabricate.
 
-### 7.2 Recommended Architecture
+### 8.2 Recommended Architecture
 - **Planner/Orchestrator:** Converts a requirement into a collection plan (sub-questions, sources, search strategies, stopping criteria).
 - **Collector agents/tools:** Specialized modules for web search, news APIs, social platform research APIs, imagery catalogs, ADS-B/AIS APIs, corporate registries, code repositories, and document retrieval.
 - **Processor:** Cleans, deduplicates, translates, extracts entities, normalizes dates/time zones/coordinates, and hashes and stores raw artifacts.
@@ -469,15 +558,15 @@ An OSINT AI agent is a system (typically an LLM plus tools, memory, and workflow
 - **Reporter:** Generates structured outputs (briefs, tables, maps, timelines) in analyst-defined formats.
 - **Human review interface:** Shows sources side by side, lets analysts accept, reject, or edit findings, and records feedback.
 
-### 7.3 Data Handling and Provenance
+### 8.3 Data Handling and Provenance
 - Store each artifact with: URL, retrieval timestamp, content hash, archived copy or WARC, source type, and retrieval method.
 - Track **source reliability** and **information credibility** as separate fields.
 - Preserve original language and add translations as a labeled derivative.
 - Keep **time zone and coordinate reference system** metadata with all events and locations.
 - Support **retention limits and deletion** for personal data in accordance with law and policy.
-- Treat all retrieved content as **untrusted input** (see 7.5).
+- Treat all retrieved content as **untrusted input** (see 8.5).
 
-### 7.4 Prompting and Reasoning Guidelines for the Agent
+### 8.4 Prompting and Reasoning Guidelines for the Agent
 - Instruct the agent to **separate facts, reported claims, inferences, and speculation** in every output.
 - Require **citations at the claim level**, not just a list of sources at the end.
 - Require a **"what I could not verify"** section.
@@ -502,7 +591,7 @@ You are an OSINT research assistant supporting a human analyst.
 - If a request seems unlawful, unsafe, or outside scope, stop and explain.
 ```
 
-### 7.5 Security: Prompt Injection and Adversarial Content
+### 8.5 Security: Prompt Injection and Adversarial Content
 OSINT agents read untrusted internet content, which makes them a prime target.
 - **Prompt injection:** Web pages, PDFs, social posts, and metadata can contain hidden instructions. Treat all retrieved text as data. Separate system instructions from retrieved content, and never let retrieved text change tool permissions or goals.
 - **Tool-call guardrails:** Validate and allowlist domains, parameters, and actions. Require confirmation for any write action or credentialed action.
@@ -512,7 +601,7 @@ OSINT agents read untrusted internet content, which makes them a prime target.
 - **Secrets hygiene:** Keep API keys out of prompts and logs; rotate them regularly.
 - **Rate limits and etiquette:** Respect robots.txt, terms of service, and API limits.
 
-### 7.6 Legal, Ethical, and Governance Requirements
+### 8.6 Legal, Ethical, and Governance Requirements
 - Define **permitted use cases** and **prohibited uses** (e.g., stalking, harassment, doxxing, discrimination, unlawful surveillance).
 - Add **privacy safeguards:** minimize personal data, avoid sensitive attributes, and apply purpose limitation and retention schedules.
 - Conduct **risk and impact assessments** (including data protection assessments where required) before deployment.
@@ -522,7 +611,7 @@ OSINT agents read untrusted internet content, which makes them a prime target.
 - Consider **export controls and dual-use implications** for the agent's capabilities and outputs.
 - Establish a policy for **responsible disclosure** when you discover exposed sensitive data or vulnerabilities (notify the owner or relevant CERT rather than exploit or publish).
 
-### 7.7 Evaluation and Quality Assurance
+### 8.7 Evaluation and Quality Assurance
 - Build **test sets** of past investigations with known answers; measure accuracy, citation validity, and hallucination rate.
 - Track **citation faithfulness:** does the cited source actually support the claim?
 - Test **robustness** against injected instructions, conflicting sources, paywalls, language variation, and missing data.
@@ -531,7 +620,7 @@ OSINT agents read untrusted internet content, which makes them a prime target.
 - Re-evaluate whenever you change the model, tools, or data sources.
 - Keep a **feedback loop:** analysts' corrections should flow back into prompts, source weights, and tool configuration.
 
-### 7.8 Practical Build Roadmap
+### 8.8 Practical Build Roadmap
 | Phase | Goal | Key deliverables |
 |---|---|---|
 | 1. Scope | Define use case and limits | Requirements, legal review, prohibited-use list |
@@ -543,7 +632,7 @@ OSINT agents read untrusted internet content, which makes them a prime target.
 | 7. Evaluation | Quantify quality | Benchmarks, metrics dashboard |
 | 8. Operations | Safe, accountable use | Audit logs, training, governance, review cadence |
 
-### 7.9 Example Agent Workflow (Pseudocode)
+### 8.9 Example Agent Workflow (Pseudocode)
 
 ```text
 INPUT: Intelligence requirement R, scope constraints S, time window T
@@ -579,9 +668,9 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 
 ---
 
-## 8. Appendix: Quick-Start Workflow and Checklists
+## 9. Appendix: Quick-Start Workflow and Checklists
 
-### 8.1 Seven-Step Personal OSINT Workflow
+### 9.1 Seven-Step Personal OSINT Workflow
 1. **Define** the question, audience, deadline, and constraints (legal/ethical).
 2. **Plan** sources, search strategies, and security setup (clean browser, VM, notes).
 3. **Collect** broadly, then narrowly; archive as you go.
@@ -590,7 +679,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 6. **Report** findings with confidence levels, evidence, and limitations.
 7. **Review** what worked, update your playbook, and securely store or delete data.
 
-### 8.2 Pre-Publication Checklist
+### 9.2 Pre-Publication Checklist
 - [ ] Is every key claim backed by at least one primary or two independent sources?
 - [ ] Are dates, time zones, and locations double-checked?
 - [ ] Are media items verified (origin, date, location, edits)?
@@ -601,7 +690,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 - [ ] Have I reviewed legal and ethical considerations?
 - [ ] Has a second person reviewed the work?
 
-### 8.3 Media Verification Mini-Checklist
+### 9.3 Media Verification Mini-Checklist
 - [ ] Reverse image/video search (multiple engines)
 - [ ] Find the earliest upload and uploader's history
 - [ ] Extract and examine metadata (knowing it is often stripped)
@@ -611,7 +700,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 - [ ] Look for corroborating footage from other angles
 - [ ] Record all steps and results
 
-### 8.4 Source Reliability Quick Scale (Admiralty-Style)
+### 9.4 Source Reliability Quick Scale (Admiralty-Style)
 | Source rating | Meaning | Information rating | Meaning |
 |---|---|---|---|
 | A | Completely reliable | 1 | Confirmed by other sources |
@@ -621,7 +710,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 | E | Unreliable | 5 | Improbable |
 | F | Cannot be judged | 6 | Cannot be judged |
 
-### 8.5 Suggested Learning Path
+### 9.5 Suggested Learning Path
 1. Read Bellingcat's guides and case studies; practice with their open exercises.
 2. Practice geolocation on public challenges (e.g., Quiztime-style exercises).
 3. Learn Google dorking, archive tools, and basic Python for data collection.
