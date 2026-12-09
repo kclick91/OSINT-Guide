@@ -9,7 +9,7 @@
 - [1. Introduction and Scope](#1-introduction-and-scope)
 - [2. Top 25 OSINT Concepts](#2-top-25-osint-concepts)
 - [3. Best Websites and Online Tools](#3-best-websites-and-online-tools)
-- [4. 100 AI Prompt Templates: World, Weather, Space, Cyber, and Pandemic Events](#4-100-ai-prompt-templates-world-weather-space-cyber-and-pandemic-events)
+- [4. 100 AI Prompt Templates: World, Weather, Space, Pandemic, and Cyber Events](#4-100-ai-prompt-templates-world-weather-space-pandemic-and-cyber-events)
 - [5. 50 AI Prompt Templates: Technology and Capability Developments](#5-50-ai-prompt-templates-technology-and-capability-developments)
 - [6. 50 AI Prompt Templates: News and Claims on Social Media](#6-50-ai-prompt-templates-news-and-claims-on-social-media)
 - [7. 50 Pieces of Wisdom for Practicing OSINT](#7-50-pieces-of-wisdom-for-practicing-osint)
@@ -338,7 +338,7 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 
 ---
 
-## 4. 100 AI Prompt Templates: World, Weather, Space, Cyber, and Pandemic Events
+## 4. 100 AI Prompt Templates: World, Weather, Space, Pandemic, and Cyber Events
 
 **How to use:** Replace bracketed `[PLACEHOLDERS]`. Where your AI has web search or browsing, say so; otherwise paste in source text. Add this "footer" to any prompt for better rigor:
 
