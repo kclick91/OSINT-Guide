@@ -244,6 +244,56 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 - **Timesketch, TimelineJS, Aeon Timeline** (timelines)
 - **Veracrypt, Tails, Qubes, virtual machines/containers** (compartmentalization)
 
+### 3.14 Pandemics, Outbreaks, and Public Health
+
+*Use these for situational awareness and research. They are not a substitute for guidance from health authorities. Case counts differ by source because of definitions and reporting lags, so always note the data date.*
+
+**Official alerts and global authorities**
+- **WHO Disease Outbreak News (DON)**, **WHO Health Emergency Dashboard**, **WHO Weekly Epidemiological Record**, **IHR event notifications and Emergency Committee statements**
+- **CDC** (Health Alert Network, MMWR, Travelers' Health notices), **ECDC** (Communicable Disease Threats Report), **Africa CDC**, **PAHO**, **UKHSA**, **Public Health Agency of Canada**, **China CDC**, **national ministries of health**
+- **WOAH (WAHIS)**, **FAO EMPRES-i**, **USDA APHIS** (animal disease reporting)
+
+**Event-based and early-warning surveillance**
+- **ProMED** (outbreak reports and moderated discussion), **HealthMap**, **BlueDot** (commercial), **Epidemic Intelligence from Open Sources (EIOS, WHO)**
+- **Global Public Health Intelligence Network (GPHIN)**, **BEACON** (Boston University open-source outbreak reporting), **CIDRAP News**, **Outbreak News Today**
+- **Google Trends** and **Wikipedia page-view data** (rough interest signals, not case data)
+
+**Data dashboards and trackers**
+- **Our World in Data** (health and pandemic datasets), **WHO COVID-19 Dashboard**, **Johns Hopkins CSSE archives**, **CDC COVID Data Tracker**, **CDC FluView**, **CDC Respiratory Illnesses Data Channel**
+- **FluNet / FluID (WHO GISRS)**, **ECDC ERVISS** (European respiratory surveillance), **ESPAUR and national AMR reports**
+- **Global.health** (line-list outbreak data), **Africa CDC dashboards**, **ReliefWeb health and humanitarian updates**
+- **Measles, mpox, cholera, dengue, and Ebola** trackers from WHO regional offices and national agencies
+
+**Wastewater and environmental surveillance**
+- **CDC National Wastewater Surveillance System (NWSS)**, **WastewaterSCAN**, **Biobot-style dashboards**, **national and municipal wastewater programs** (Europe, Canada, Australia, and others)
+
+**Genomics and variant tracking**
+- **GISAID**, **Nextstrain**, **NCBI Virus / GenBank**, **Pango lineages / cov-lineages.org**, **WHO variant designations (VUM/VOI/VOC)**, **CoV-Spectrum**, **outbreak.info**
+
+**Research, trials, and evidence**
+- **PubMed**, **Europe PMC**, **medRxiv**, **bioRxiv**, **WHO COVID-19 research database**, **Cochrane Library**, **Retraction Watch Database** (check for retracted papers)
+- **ClinicalTrials.gov**, **WHO ICTRP**, **EU Clinical Trials Register**, **ISRCTN**
+- **FDA, EMA, MHRA, WHO Prequalification**, **WHO SAGE and CDC ACIP** (vaccine recommendations and meeting materials)
+- **CIDRAP, KFF Health News, STAT, The Lancet and NEJM news sections** (reputable synthesis and reporting)
+
+**Modeling, forecasting, and risk assessment**
+- **CDC Center for Forecasting and Outbreak Analytics (CFA)**, **CDC FluSight and COVID-19 forecast hubs**, **ECDC risk assessments and rapid risk assessments**
+- **Global Health Security Index**, **Johns Hopkins Center for Health Security**, **IHME**, **Imperial College MRC GIDA reports**, **Epidemic forecasting hubs**
+- **WHO Joint External Evaluations (JEE)** and **Independent Panel / post-outbreak review reports** (preparedness gaps)
+
+**Health systems, supply, and travel**
+- **HHS / ASPR dashboards**, **CDC NHSN hospital data**, **national hospital capacity dashboards**, **WHO and UNICEF vaccine supply and market information**
+- **FDA and EMA shortage databases**, **ASHP drug shortage lists**
+- **CDC Travelers' Health**, **IATA Travel Centre**, **national foreign ministry travel advisories**, **WHO International Travel and Health**
+
+**Misinformation and fact-checking in health**
+- **IFCN-signatory fact-checkers** (AP, Reuters, AFP, PolitiFact, Snopes, Full Fact, Africa Check, Boom, Maldita), **Health Feedback / Science Feedback**, **EU DisinfoLab**, **WHO Infodemic Management resources**
+- **First Draft archives**, **Shorenstein Center (Harvard Kennedy School) Misinformation Review**
+
+**Open-source analysis methods for outbreaks**
+- **Python / R epidemiology packages** (e.g., EpiEstim for reproduction numbers, `outbreaks` datasets, pandas, geopandas), **QGIS**, **Kepler.gl** (mapping)
+- **Metadata hygiene:** record each source's case definition, reporting date versus event date, and revision history in your research log
+
 ---
 
 ## 4. 70 AI Prompt Templates: World, Weather, Space, and Pandemic Events
