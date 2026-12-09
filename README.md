@@ -9,7 +9,7 @@
 - [1. Introduction and Scope](#1-introduction-and-scope)
 - [2. Top 25 OSINT Concepts](#2-top-25-osint-concepts)
 - [3. Best Websites and Online Tools](#3-best-websites-and-online-tools)
-- [4. 70 AI Prompt Templates: World, Weather, Space, and Pandemic Events](#4-70-ai-prompt-templates-world-weather-space-and-pandemic-events)
+- [4. 100 AI Prompt Templates: World, Weather, Space, Cyber, and Pandemic Events](#4-100-ai-prompt-templates-world-weather-space-cyber-and-pandemic-events)
 - [5. 50 AI Prompt Templates: Technology and Capability Developments](#5-50-ai-prompt-templates-technology-and-capability-developments)
 - [6. 50 AI Prompt Templates: News and Claims on Social Media](#6-50-ai-prompt-templates-news-and-claims-on-social-media)
 - [7. 50 Pieces of Wisdom for Practicing OSINT](#7-50-pieces-of-wisdom-for-practicing-osint)
@@ -215,6 +215,8 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 - **FOIA.gov, MuckRock** (records requests)
 
 ### 3.11 Technical Infrastructure (Defensive/Authorized Use)
+
+*Note: a dedicated section on cyber events and threat intelligence is available in 3.15.*
 - **Shodan, Censys, FOFA, ZoomEye, BinaryEdge-style scanners** (internet-exposed services)
 - **crt.sh / Certificate Transparency**, **DNSDumpster, SecurityTrails, ViewDNS, RDAP/WHOIS**
 - **urlscan.io, VirusTotal, Any.Run (public submissions)**, **AlienVault OTX**
@@ -294,9 +296,49 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 - **Python / R epidemiology packages** (e.g., EpiEstim for reproduction numbers, `outbreaks` datasets, pandas, geopandas), **QGIS**, **Kepler.gl** (mapping)
 - **Metadata hygiene:** record each source's case definition, reporting date versus event date, and revision history in your research log
 
+### 3.15 Cyber Events and Threat Intelligence
+
+*For defensive, journalistic, and research use. Stay read-only: do not probe, scan, or log in to systems you do not own or have permission to test; do not download or redistribute stolen data from leak sites; and open malware samples only in an isolated lab. See also 3.11 for technical infrastructure analysis.*
+
+**Government advisories and national CERTs**
+- **CISA** (Known Exploited Vulnerabilities catalog, alerts and advisories, ICS advisories, joint cybersecurity advisories), **FBI IC3** (public service announcements), **NSA Cybersecurity Directorate**
+- **NCSC (UK)**, **CERT-EU**, **ENISA**, **ANSSI / CERT-FR**, **BSI (Germany)**, **JPCERT/CC**, **CERT-In**, **ACSC (Australia)**, **Canadian Centre for Cyber Security**, **national CSIRTs via FIRST.org**
+- **Europol / EC3**, **Interpol**, **U.S. DOJ press releases and indictments**, **Treasury OFAC cyber-related sanctions**, **FBI Cyber Most Wanted**
+
+**Vulnerability and exploit information**
+- **CVE.org / MITRE CVE**, **NIST NVD**, **CISA KEV**, **FIRST EPSS** (exploit prediction), **CVSS calculators**, **OSV.dev**, **GitHub Security Advisories**, **Vulners**
+- **Vendor security response pages:** Microsoft MSRC, Cisco PSIRT/Talos, Google Project Zero and Chrome releases, Apple, Adobe, Oracle, Fortinet, Palo Alto, Ivanti, VMware/Broadcom, and cloud providers
+- **Patch Tuesday trackers** and **vendor end-of-life lists**
+
+**Threat intelligence and vendor research (public reports)**
+- **Mandiant / Google Threat Intelligence**, **Microsoft Threat Intelligence**, **CrowdStrike**, **Palo Alto Unit 42**, **Cisco Talos**, **ESET Research**, **SentinelLabs**, **Check Point Research**, **Proofpoint**, **Recorded Future / Insikt Group**, **Secureworks**, **Trend Micro Research**, **Kaspersky GReAT**, **Citizen Lab** (civil-society targeting)
+- **MITRE ATT&CK** (adversary tactics and techniques), **MITRE D3FEND**, **ATT&CK Groups and Software pages**
+- **Dragos, Claroty Team82, Nozomi Networks** (industrial control systems)
+- **Verizon DBIR**, **Mandiant M-Trends**, **ENISA Threat Landscape**, **CrowdStrike Global Threat Report**, **IBM Cost of a Data Breach** (annual reports)
+
+**Indicator, malware, and infrastructure data (use carefully)**
+- **abuse.ch** (URLhaus, MalwareBazaar, ThreatFox, Feodo Tracker), **AlienVault OTX**, **VirusTotal**, **urlscan.io**, **MalShare**, **Hybrid Analysis / Any.Run / Joe Sandbox** (public reports; do not submit sensitive files to public sandboxes)
+- **GreyNoise** (internet background noise and mass-exploitation signals), **Shadowserver dashboards**, **Shodan / Censys** (exposed-service counts and trends), **Spamhaus**
+- **MISP**, **OpenCTI**, **TheHive**, **STIX/TAXII** feeds (open standards for sharing threat data)
+
+**Incident, breach, and ransomware tracking**
+- **SEC EDGAR 8-K filings (Item 1.05 material cybersecurity incidents)**, **HHS OCR breach portal**, **U.S. state attorney general breach notification pages**, **ICO and EU data protection authority announcements**
+- **Have I Been Pwned** (check your own exposure), **VERIS Community Database**, **Privacy Rights Clearinghouse**
+- **Ransomware tracking sites (e.g., ransomware.live, RansomLook, vendor leak-site summaries):** use for claim counts and trends only; treat actor claims as unverified until the victim or authorities confirm
+- **CSIS Significant Cyber Incidents**, **CFR Cyber Operations Tracker**, **Carnegie Cyber Policy Initiative**
+
+**Internet outages, disruption, and censorship**
+- **IODA (Georgia Tech)**, **Cloudflare Radar**, **NetBlocks**, **OONI Explorer**, **RIPE Atlas / RIPEstat**, **BGPStream / bgp.he.net**, **ThousandEyes outage reports**, **Downdetector**, **Access Now #KeepItOn**
+
+**News and analysis**
+- **BleepingComputer**, **The Record (Recorded Future News)**, **KrebsOnSecurity**, **SecurityWeek**, **Dark Reading**, **The Hacker News**, **CyberScoop**, **Risky Business News**, **Ars Technica Security**, **Schneier on Security**, **SANS Internet Storm Center**, **Lawfare** (cyber law and policy)
+
+**Frameworks, standards, and training**
+- **NIST Cybersecurity Framework**, **NIST SP 800 series**, **CIS Controls**, **OWASP** (Top 10, LLM Top 10), **MITRE ATLAS** (adversarial threats to AI systems), **Sigma and YARA rules repositories**, **CISA Cybersecurity Performance Goals**
+
 ---
 
-## 4. 70 AI Prompt Templates: World, Weather, Space, and Pandemic Events
+## 4. 100 AI Prompt Templates: World, Weather, Space, Cyber, and Pandemic Events
 
 **How to use:** Replace bracketed `[PLACEHOLDERS]`. Where your AI has web search or browsing, say so; otherwise paste in source text. Add this "footer" to any prompt for better rigor:
 
@@ -319,7 +361,7 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 13. **Aviation and airspace:** "List airspace closures, NOTAMs, and airline route suspensions related to [REGION] since [DATE], with issuing authority and effective period."
 14. **Diplomatic activity:** "Summarize diplomatic meetings, statements, UN votes, and treaty actions involving [COUNTRY/BLOC] about [ISSUE] in the past [PERIOD]. Note official readouts versus media interpretation."
 15. **Energy and commodity impact:** "Explain how [EVENT] is affecting [OIL/GAS/GRAIN/METALS] supply and prices. Cite data from [IEA/EIA/FAO/exchanges], and distinguish short-term from structural effects."
-16. **Cyber and infrastructure incidents:** "Summarize publicly reported cyber incidents affecting [COUNTRY/SECTOR] in the past [PERIOD]: victims, alleged actors (with attribution confidence), techniques, and official advisories (CISA, NCSC, etc.)."
+16. **Cyber and infrastructure incidents:** "Summarize publicly reported cyber incidents affecting [COUNTRY/SECTOR] in the past [PERIOD]: victims, alleged actors (with attribution confidence), techniques, and official advisories (CISA, NCSC, etc.)." *(Note: a dedicated Cyber section is available in 4.5, Prompts 71-100.)*
 17. **Disinformation analysis:** "Analyze the narratives circulating about [EVENT]. Identify the dominant claims, likely origins, amplification patterns, debunked items, and reliable fact-checks."
 18. **Media authenticity triage:** "Here is a description/transcript of a viral video about [EVENT]: [DETAILS]. List the verification steps (geolocation clues, chronolocation clues, reverse image search, metadata checks) and the potential red flags."
 19. **Government publications scan:** "Find official documents (press releases, decrees, gazettes, court rulings) published by [GOVERNMENT BODY] on [TOPIC] since [DATE]. Summarize each in two sentences with links."
@@ -386,6 +428,41 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 69. **Preparedness and early-warning gaps:** "Based on public reports (WHO, Global Health Security Index, national reviews, post-outbreak assessments), summarize known gaps in surveillance, testing, reporting transparency, and response capacity for [DISEASE/REGION]. Avoid speculation about specific vulnerabilities that could be exploited."
 70. **Pandemic situation report (analyst brief):** "Produce a one-page brief on [OUTBREAK/EPIDEMIC] for decision-makers: situation summary, key indicators and trends, official actions, major uncertainties, misinformation concerns, indicators to watch next, and confidence levels. Cite every figure with source and date."
 
+### 4.5 Cyber Events and Threat Activity (Prompts 71-100)
+
+*Scope note: These prompts are for defensive awareness, journalism, and research using public reporting. They do not ask for exploit code, intrusion steps, or access to stolen data. Treat attribution and actor claims with caution, and always note whether a statement comes from the victim, authorities, a vendor, or the attacker.*
+
+71. **Daily cyber threat brief:** "Produce a brief of the most significant publicly reported cyber events for [DATE/PERIOD] affecting [REGION/SECTOR]. For each, give what happened, who reported it, what is confirmed versus claimed, and what defenders should watch next, with sources and dates."
+72. **Major incident summary:** "Summarize the [INCIDENT/ORGANIZATION] cyber incident: timeline, systems or services affected, disclosed impact, official statements from the victim and authorities, vendor research, and unanswered questions. Mark each statement as confirmed, reported, or claimed."
+73. **Ransomware landscape:** "Using public ransomware trackers, vendor reports, and law-enforcement statements, summarize ransomware activity in [PERIOD]: most active groups, targeted sectors and regions, notable victims, trend direction, and the limits of leak-site data. Do not access or reproduce leaked data."
+74. **Breach disclosure check:** "Find official breach disclosures related to [COMPANY/SECTOR] since [DATE]: SEC 8-K filings, state AG notices, HHS OCR entries, and regulator announcements. Summarize the data types affected, numbers of people, dates, and what the organization has said about cause."
+75. **Supply chain compromise:** "Summarize publicly reported software or vendor supply chain compromises affecting [PRODUCT/VENDOR/ECOSYSTEM]: how the compromise is described, who is affected, official advisories, mitigation guidance, and the current status."
+76. **Critical infrastructure and ICS advisories:** "Summarize recent public advisories (CISA ICS, vendor, national CERT) on threats to [ENERGY/WATER/TRANSPORT/HEALTHCARE/MANUFACTURING] in [REGION]. List affected product families, severity, whether exploitation is reported, and official mitigations."
+77. **Sector threat picture:** "Describe the publicly documented cyber threat picture for the [SECTOR] sector over the last [PERIOD]: common attack types, notable incidents, regulatory actions, and recommendations from authorities and industry groups."
+78. **Election and government systems:** "Summarize public reports and official statements on cyber threats to [ELECTION/GOVERNMENT SYSTEMS] in [JURISDICTION]. Separate confirmed incidents from claims, and note official assessments of impact."
+79. **New CVE triage:** "Summarize [CVE-ID or PRODUCT] using public sources only (NVD, vendor advisory, CISA KEV, EPSS, researcher write-ups): affected versions, severity, whether exploitation in the wild is reported, patch availability, and recommended mitigations. Do not provide exploit code."
+80. **Exploitation in the wild:** "List vulnerabilities newly reported as exploited in the wild since [DATE] (CISA KEV additions, vendor and researcher reports). Group by vendor and product type, and note who reported the exploitation and how confident they are."
+81. **Vendor advisory digest:** "Summarize the latest security advisories for [VENDOR/PRODUCT FAMILY] from the past [PERIOD]: severity, affected components, patch status, workarounds, and anything described as under active attack."
+82. **Patch Tuesday summary:** "Summarize [MONTH YEAR] Patch Tuesday from public sources: total fixes, critical flaws, zero-days exploited or publicly disclosed, and the products most affected."
+83. **Exploitation trend analysis:** "Analyze CISA KEV additions and public exploitation reports over [PERIOD]. Which vendors, product categories, and vulnerability types recur, how fast did exploitation follow disclosure, and what does that suggest for patch prioritization?"
+84. **Open-source ecosystem threats:** "Summarize publicly reported malicious packages, compromised maintainers, and dependency attacks in [npm/PyPI/GitHub/Docker Hub/Hugging Face] since [DATE], with the researcher or platform sources and the remediation steps announced."
+85. **Threat actor profile (public sources):** "Build a profile of [THREAT GROUP] from public vendor, government, and academic reporting: aliases, claimed or assessed affiliation, typical targets, notable campaigns, known tooling, and how confident each source is. Flag naming overlaps and attribution disputes."
+86. **Attribution comparison:** "Compare how [VENDOR A], [VENDOR B], and [GOVERNMENT] attribute the [CAMPAIGN/INCIDENT]. Note differences in evidence, confidence language, and naming, and what remains uncertain. Do not present attribution as certain."
+87. **TTP mapping:** "Using the public report [LINK/TEXT], map the described adversary behavior to MITRE ATT&CK tactics and techniques. Note which mappings are explicit in the report versus your inference, and suggest defensive detections at a high level."
+88. **Campaign timeline:** "Build a dated timeline of the [CAMPAIGN/INCIDENT] from first public indicators to now: initial reports, disclosures, vendor findings, government actions, and victim statements. Mark confirmed and reported items."
+89. **Indictments, sanctions, and takedowns:** "List law-enforcement actions (indictments, arrests, domain seizures, botnet takedowns, sanctions) related to [ACTOR/CRIME TYPE/COUNTRY] since [DATE]. Summarize the allegations, the issuing agency, and the official press release link. Remind that indictments are allegations."
+90. **State-linked activity summary:** "Summarize public government advisories and vendor reporting on state-linked cyber activity attributed to [COUNTRY] in [PERIOD]: reported targets, techniques, official attributions, and the political context. Distinguish government attribution from private-sector assessment."
+91. **Internet outage analysis:** "Analyze the reported internet disruption in [COUNTRY/REGION] on [DATE] using IODA, Cloudflare Radar, NetBlocks, OONI, and operator statements. Is the cause described as a cable cut, power failure, cyberattack, or deliberate shutdown, and how strong is the evidence for each?"
+92. **DDoS and hacktivism:** "Summarize recent hacktivist or DDoS campaigns targeting [COUNTRY/SECTOR]: claimed groups, stated motives, targets, measurable impact according to independent sources, and the gap between claimed and verified effects."
+93. **Verify an attacker's claim:** "A group claims it breached [ORGANIZATION] and stole [DATA]. Evaluate the claim using public sources: the organization's statement, regulator filings, independent researcher analysis, the group's track record, and samples described (not downloaded). Rate it Supported, Unsupported, or Unverifiable and explain."
+94. **Cyber policy and regulation:** "Summarize new cyber laws, regulations, executive orders, reporting requirements, and standards announced in [JURISDICTION/BLOC] since [DATE], with effective dates, scope, and links to official texts."
+95. **AI and cyber threats:** "Summarize publicly reported developments on AI-enabled cyber threats and on vulnerabilities in AI systems (prompt injection, model supply chain, data poisoning) since [DATE]. Cite vendor, research, and government sources, and separate demonstrated incidents from theoretical risks."
+96. **Cyber-enabled influence operations:** "Summarize public reports of hack-and-leak, account takeover, or coordinated inauthentic activity tied to [EVENT/COUNTRY], including platform takedown reports, researcher findings, and official statements. Note attribution confidence."
+97. **Own-organization exposure monitor (defensive):** "Draft a monitoring checklist for [MY ORGANIZATION]'s public footprint using only sources I am authorized to use: certificate transparency, breach notification alerts for our domains, exposed-service reports for our own assets, public code repository leak checks, and brand-impersonation monitoring. Do not suggest testing systems we do not own."
+98. **Public indicator compilation:** "From these public vendor reports [LINKS/TEXT], compile the published indicators (domains, hashes, IPs) and detection guidance into a table with report source, date, and confidence. Note that indicators age quickly and should be validated before blocking."
+99. **Post-incident lessons learned:** "Summarize public post-incident reports and regulator findings on [INCIDENT]. What do they say about root cause, detection gaps, response decisions, and recommended controls? Present lessons as general defensive takeaways."
+100. **Cyber situation report (analyst brief):** "Produce a one-page cyber situation report on [EVENT/CAMPAIGN/SECTOR] for decision-makers: situation summary, confirmed facts, claims and rumors, affected organizations, official actions, attribution status and confidence, key uncertainties, and indicators to watch next. Cite every claim with source and date."
+
 ---
 
 ## 5. 50 AI Prompt Templates: Technology and Capability Developments
@@ -409,7 +486,7 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 11. **Talent and education pipelines:** "Summarize [COUNTRY]'s publicly reported STEM education, talent attraction, and immigration policies relevant to [FIELD], with statistics and sources."
 12. **Standards and governance:** "Summarize how [COUNTRY] is shaping standards or regulations for [AI/5G/6G/quantum/space/crypto], including participation in ISO, IEEE, ITU, and 3GPP bodies."
 13. **Testing and demonstration events:** "List publicly reported tests or demonstrations by [COUNTRY] of [TECHNOLOGY: missiles, satellites, reactors, autonomous systems] since [DATE], with official claims and independent verification."
-14. **Cyber capability indicators:** "Summarize public reporting by governments and vendors on cyber capabilities or activity attributed to [COUNTRY], noting attribution confidence, sources, and political context."
+14. **Cyber capability indicators:** "Summarize public reporting by governments and vendors on cyber capabilities or activity attributed to [COUNTRY], noting attribution confidence, sources, and political context." *(Note: a dedicated Cyber section is available in 4.5, Prompts 71-100; tools are in 3.15.)*
 15. **Comparative assessment:** "Create a comparison table of [COUNTRY A/B/C] across [CRITERIA: R&D spending, patents, publications, manufacturing capacity, talent, deployment], with data sources and year for each cell."
 
 ### 5.2 Company and Organization Developments (Prompts 16-33)
@@ -429,7 +506,7 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 28. **Government contracts:** "Find public contracts and grants awarded to [COMPANY] by [GOVERNMENT] since [DATE] via USAspending, SAM.gov, or equivalent. Summarize amounts, scope, and agencies."
 29. **Competitive landscape:** "Map the competitors in [TECHNOLOGY SEGMENT]. For each company, list focus, known milestones, funding/revenue, and differentiators with sources."
 30. **Roadmap triangulation:** "Triangulate [COMPANY]'s likely next 12-month direction from public roadmaps, conference talks, patent trends, hiring, and partner statements. Label each inference and give confidence."
-31. **Security and incident history:** "Summarize publicly disclosed security incidents, vulnerabilities (CVEs), regulatory penalties, and litigation involving [COMPANY], with official sources."
+31. **Security and incident history:** "Summarize publicly disclosed security incidents, vulnerabilities (CVEs), regulatory penalties, and litigation involving [COMPANY], with official sources." *(Note: a dedicated Cyber section is available in 4.5, Prompts 71-100; tools are in 3.15.)*
 32. **Technology stack (public footprint):** "Based on public job postings, engineering blogs, and conference talks, describe the technology stack [COMPANY] has publicly discussed. Do not probe their systems."
 33. **Corporate relationship mapping:** "Map [COMPANY]'s subsidiaries, joint ventures, board overlaps, and major shareholders from public registries and filings. Present as a relationship list with citations."
 
