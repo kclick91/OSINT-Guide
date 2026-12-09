@@ -9,7 +9,7 @@
 - [1. Introduction and Scope](#1-introduction-and-scope)
 - [2. Top 25 OSINT Concepts](#2-top-25-osint-concepts)
 - [3. Best Websites and Online Tools](#3-best-websites-and-online-tools)
-- [4. 50 AI Prompt Templates: World, Weather, and Space Events](#4-50-ai-prompt-templates-world-weather-and-space-events)
+- [4. 70 AI Prompt Templates: World, Weather, Space, and Pandemic Events](#4-70-ai-prompt-templates-world-weather-space-and-pandemic-events)
 - [5. 50 AI Prompt Templates: Technology and Capability Developments](#5-50-ai-prompt-templates-technology-and-capability-developments)
 - [6. 50 AI Prompt Templates: News and Claims on Social Media](#6-50-ai-prompt-templates-news-and-claims-on-social-media)
 - [7. 50 Pieces of Wisdom for Practicing OSINT](#7-50-pieces-of-wisdom-for-practicing-osint)
@@ -246,7 +246,7 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 
 ---
 
-## 4. 50 AI Prompt Templates: World, Weather, and Space Events
+## 4. 70 AI Prompt Templates: World, Weather, Space, and Pandemic Events
 
 **How to use:** Replace bracketed `[PLACEHOLDERS]`. Where your AI has web search or browsing, say so; otherwise paste in source text. Add this "footer" to any prompt for better rigor:
 
@@ -310,6 +310,31 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 48. **Commercial space developments:** "Summarize recent news on [COMPANY: SpaceX, Blue Origin, Rocket Lab, etc.]: tests, launches, contracts, funding, regulatory approvals, and setbacks, using primary sources where possible."
 49. **Astronomical events:** "List notable astronomical events visible from [LOCATION] in [PERIOD] (eclipses, meteor showers, planetary conjunctions, transient events) with times and sources."
 50. **Space policy and regulation:** "Summarize new space-related laws, treaties, export controls, spectrum filings, or licensing decisions involving [COUNTRY/BLOC] since [DATE], with links to the official documents."
+
+### 4.4 Pandemic, Outbreak, and Public Health Events (Prompts 51-70)
+
+*Safety note: These prompts are for situational awareness and research. They are not medical advice; defer to health authorities (WHO, CDC, ECDC, national ministries) for guidance. Do not use them to seek technical details that would help create, enhance, or spread a pathogen.*
+
+51. **Outbreak situation brief:** "Summarize the current status of the [DISEASE] outbreak in [COUNTRY/REGION] as of [DATE]: confirmed and suspected cases, deaths, geographic spread, trend direction, and the issuing authority and date of each figure. Note case definitions and reporting lags."
+52. **Official alert scan:** "List the most recent outbreak alerts from WHO Disease Outbreak News, CDC HAN, ECDC, Africa CDC, and national ministries concerning [DISEASE/REGION] since [DATE]. Summarize each in two sentences with a link."
+53. **Event-based surveillance:** "Search ProMED, HealthMap, BlueDot-style reporting, and local media for early reports of unusual illness clusters in [REGION] over the last [PERIOD]. Classify each report as official, media, or unverified, and note what would confirm it."
+54. **Case-count reconciliation:** "Compare case and death figures for [OUTBREAK] reported by [WHO], [NATIONAL AGENCY], [UNIVERSITY TRACKER], and [MEDIA]. Explain discrepancies (definitions, lag, suspected versus confirmed, revisions) and which figure is best for which purpose."
+55. **Wastewater and sentinel signals:** "Summarize publicly available wastewater surveillance (e.g., CDC NWSS, WastewaterSCAN, national programs) and sentinel indicators for [PATHOGEN] in [REGION]: current level, trend, data date, and the limits of using wastewater to infer case counts."
+56. **Respiratory virus season:** "Summarize the current respiratory virus picture in [REGION] using FluNet/GISRS, national surveillance reports, and hospital data: dominant strains, positivity rates, hospitalization trends, and how it compares with prior seasons."
+57. **Variant and strain tracking:** "Summarize what public genomic sources (GISAID, Nextstrain, national reports, WHO variant designations) say about [VARIANT/STRAIN]: prevalence by region, designation status, and what is known and unknown about transmissibility, severity, and immune escape. Distinguish peer-reviewed findings from preprints."
+58. **Zoonotic and animal disease signals:** "Summarize recent reports of [AVIAN INFLUENZA/ASF/OTHER ANIMAL DISEASE] from WOAH, FAO, USDA/APHIS, and national agencies: affected species and locations, human cases (if any), official risk assessments, and trade impacts."
+59. **Official risk assessment comparison:** "Compare the risk assessments for [DISEASE/EVENT] issued by WHO, CDC, ECDC, and national agencies. Note the stated risk levels to the general public and to specific groups, the evidence cited, and any disagreements."
+60. **Travel and border measures:** "List current travel advisories, entry requirements, screening measures, and border restrictions related to [OUTBREAK] for [COUNTRY/REGION], with the issuing authority, effective dates, and links to the official notice."
+61. **Health system capacity:** "Using public dashboards and official reports, summarize hospital, ICU, and workforce strain in [REGION] related to [DISEASE]. Include data dates, definitions, and known reporting gaps."
+62. **Vaccines and therapeutics:** "Summarize the public status of vaccines and treatments for [DISEASE]: regulatory approvals, trial phases and results, recommendations from advisory bodies (WHO SAGE, ACIP, EMA, etc.), supply and distribution news, and uptake data."
+63. **Clinical trial and research pipeline:** "Find recent preprints, peer-reviewed papers, and registered trials (ClinicalTrials.gov, WHO ICTRP) on [DISEASE/INTERVENTION]. Summarize key findings, sample sizes, limitations, and whether results have been independently replicated."
+64. **Public health policy tracker:** "Summarize new public health orders, emergency declarations, funding announcements, and legislation relating to [DISEASE/OUTBREAK] in [JURISDICTION] since [DATE], with official sources and effective dates."
+65. **Supply chain and economic impact:** "Assess reported impacts of [OUTBREAK] on supply chains, labor, trade, and markets in [REGION/SECTOR]. Cite data from official statistics, company filings, and credible reporting, and separate demonstrated effects from speculation."
+66. **Health misinformation analysis:** "Identify the main false or misleading claims circulating about [DISEASE/VACCINE/TREATMENT]. For each, give the claim, its likely origin and spread, the best available evidence, and the position of health authorities and established fact-checkers."
+67. **Outbreak timeline reconstruction:** "Build a dated timeline of [OUTBREAK] from first reports to now: first signals, official notifications, WHO/IHR actions, major spread events, policy responses, and scientific milestones. Mark what is confirmed versus reported."
+68. **Transmission and spread analysis:** "Summarize what public sources say about how [DISEASE] spreads and where transmission is occurring (healthcare settings, travel, community, animal contact). Cite official epidemiological reports, and state the uncertainty."
+69. **Preparedness and early-warning gaps:** "Based on public reports (WHO, Global Health Security Index, national reviews, post-outbreak assessments), summarize known gaps in surveillance, testing, reporting transparency, and response capacity for [DISEASE/REGION]. Avoid speculation about specific vulnerabilities that could be exploited."
+70. **Pandemic situation report (analyst brief):** "Produce a one-page brief on [OUTBREAK/EPIDEMIC] for decision-makers: situation summary, key indicators and trends, official actions, major uncertainties, misinformation concerns, indicators to watch next, and confidence levels. Cite every figure with source and date."
 
 ---
 
