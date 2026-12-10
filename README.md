@@ -9,12 +9,13 @@
 - [1. Introduction and Scope](#1-introduction-and-scope)
 - [2. Top 25 OSINT Concepts](#2-top-25-osint-concepts)
 - [3. Best Websites and Online Tools](#3-best-websites-and-online-tools)
-- [4. 100 AI Prompt Templates: World, Weather, Space, Pandemic, and Cyber Events](#4-100-ai-prompt-templates-world-weather-space-pandemic-and-cyber-events)
-- [5. 50 AI Prompt Templates: Technology and Capability Developments](#5-50-ai-prompt-templates-technology-and-capability-developments)
-- [6. 50 AI Prompt Templates: News and Claims on Social Media](#6-50-ai-prompt-templates-news-and-claims-on-social-media)
-- [7. 50 Pieces of Wisdom for Practicing OSINT](#7-50-pieces-of-wisdom-for-practicing-osint)
-- [8. Guidelines for Developing OSINT AI Agents](#8-guidelines-for-developing-osint-ai-agents)
-- [9. Appendix: Quick-Start Workflow and Checklists](#9-appendix-quick-start-workflow-and-checklists)
+- [4. 110 AI Prompt Templates: World, Weather, Space, Pandemic, and Cyber Events](#4-110-ai-prompt-templates-world-weather-space-pandemic-and-cyber-events)
+- [5. 60 AI Prompt Templates: Technology and Capability Developments](#5-60-ai-prompt-templates-technology-and-capability-developments)
+- [6. 60 AI Prompt Templates: News and Claims on Social Media](#6-60-ai-prompt-templates-news-and-claims-on-social-media)
+- [7. 10 AI Prompt Templates: Combined Roll-Ups for Sections 4, 5, and 6](#7-10-ai-prompt-templates-combined-roll-ups-for-sections-4-5-and-6)
+- [8. 50 Pieces of Wisdom for Practicing OSINT](#8-50-pieces-of-wisdom-for-practicing-osint)
+- [9. Guidelines for Developing OSINT AI Agents](#9-guidelines-for-developing-osint-ai-agents)
+- [10. Appendix: Quick-Start Workflow and Checklists](#10-appendix-quick-start-workflow-and-checklists)
 
 ---
 
@@ -338,7 +339,7 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 
 ---
 
-## 4. 100 AI Prompt Templates: World, Weather, Space, Pandemic, and Cyber Events
+## 4. 110 AI Prompt Templates: World, Weather, Space, Pandemic, and Cyber Events
 
 **How to use:** Replace bracketed `[PLACEHOLDERS]`. Where your AI has web search or browsing, say so; otherwise paste in source text. Add this "footer" to any prompt for better rigor:
 
@@ -463,9 +464,56 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 99. **Post-incident lessons learned:** "Summarize public post-incident reports and regulator findings on [INCIDENT]. What do they say about root cause, detection gaps, response decisions, and recommended controls? Present lessons as general defensive takeaways."
 100. **Cyber situation report (analyst brief):** "Produce a one-page cyber situation report on [EVENT/CAMPAIGN/SECTOR] for decision-makers: situation summary, confirmed facts, claims and rumors, affected organizations, official actions, attribution status and confidence, key uncertainties, and indicators to watch next. Cite every claim with source and date."
 
+### 4.6 Summary and Roll-Up Prompts (Prompts 101-110)
+
+These ten prompts condense the 100 templates above into summaries. Each one asks the AI to run (or draw on) the relevant group of templates using only the **most important bracketed values**, then report what those prompts would find. For each, "Expected findings" describes the *shape* of a good answer. It is not real data: the actual findings depend on the date, the sources the AI can reach, and the values you fill in.
+
+| Roll-up | Condenses | Key values to fill in |
+|---|---|---|
+| 101 Master brief | Prompts 1-100 | `[REGION]`, `[PERIOD]`, `[SECTOR]`, `[TOP N]` |
+| 102 World events | Prompts 1-20 | `[REGION/COUNTRY]`, `[CRISIS]`, `[PERIOD]` |
+| 103 Weather and hazards | Prompts 21-37 | `[REGION]`, `[HAZARD TYPES]`, `[PERIOD]` |
+| 104 Space | Prompts 38-50 | `[ACTORS]`, `[ORBITAL REGIME]`, `[PERIOD]` |
+| 105 Pandemic and public health | Prompts 51-70 | `[DISEASE]`, `[REGION]`, `[DATE]` |
+| 106 Cyber | Prompts 71-100 | `[SECTOR]`, `[ACTOR/CAMPAIGN]`, `[PERIOD]` |
+| 107 Cross-domain cascades | Across domains | `[EVENT]`, `[REGION]`, `[ASSETS]` |
+| 108 Indicators dashboard | Across domains | `[WATCHLIST]`, `[THRESHOLDS]` |
+| 109 Confidence and gaps audit | Outputs of any prompt | `[OUTPUTS]`, `[DECISION]` |
+| 110 Executive roll-up | Prompts 1-100 | `[AUDIENCE]`, `[PERIOD]`, `[DECISION]` |
+
+101. **Master situational awareness brief:** "Act as an OSINT analyst. For [REGION] over [PERIOD], run the equivalent of the world, weather, space, pandemic, and cyber prompt groups, focusing on [SECTOR]. Report the [TOP N] most decision-relevant developments across all five domains, ranked by impact and urgency. For each, give what happened, source and date, confirmed versus claimed, confidence, and what to watch next."
+    - *Expected findings:* A ranked list of 5-10 developments with a one-line "so what" each, a short per-domain status (stable, worsening, improving, unknown), a table of conflicts between sources, and a list of domains where no reliable information was found.
+
+102. **World events roll-up:** "Summarize what the world-event prompts (situation snapshot, timeline, actor mapping, escalation indicators, casualty figures, sanctions, humanitarian needs, maritime and airspace, diplomacy, disinformation) would find for [REGION/COUNTRY] and [CRISIS] over [PERIOD]. Give one paragraph per theme, then a timeline of the 10 key events and a list of escalation indicators with current status."
+    - *Expected findings:* A situation snapshot, an actor table (goals, actions, alliances), a dated timeline, a range of casualty or damage figures with reasons they differ, a list of new sanctions or measures, humanitarian needs from UN sources, and flagged disinformation themes.
+
+103. **Weather and hazards roll-up:** "Summarize what the weather, climate, and natural hazard prompts (severe weather alerts, storms, floods, wildfires, earthquakes, volcanoes, heat or cold, drought, air quality, disaster response) would find for [REGION] over [PERIOD], limited to [HAZARD TYPES]. Use official agencies first and state the data timestamp for every figure."
+    - *Expected findings:* A hazard-by-hazard table (current status, official severity, timing, area affected), infrastructure impacts reported by utilities and authorities, an outlook for the next period, and a list of data gaps such as missing gauges or cloud-obscured imagery.
+
+104. **Space roll-up:** "Summarize what the space prompts (launch schedule and outcomes, satellite identification, constellations, space weather, reentries, conjunctions, near-Earth objects, mission status, national programs, policy) would find for [ACTORS] in [ORBITAL REGIME] over [PERIOD]. Separate operator-reported facts from independent tracker observations."
+    - *Expected findings:* A launch table (done and upcoming), notable orbital events, a space weather status with expected impacts, a short comparison of the named programs, regulatory or policy changes, and open questions where operators and trackers disagree.
+
+105. **Pandemic and public health roll-up:** "Summarize what the pandemic prompts (outbreak brief, official alerts, event-based signals, case reconciliation, wastewater and sentinel data, variants, zoonotic signals, risk assessments, travel measures, health system capacity, vaccines, misinformation) would find for [DISEASE] in [REGION] as of [DATE]. Note definitions and reporting lags for every figure. This is situational awareness, not medical advice."
+    - *Expected findings:* A status paragraph with the trend direction, a reconciled table of figures from WHO, national agencies, and trackers, the official risk level and its basis, current travel or policy measures, the main false claims in circulation, and indicators to watch.
+
+106. **Cyber roll-up:** "Summarize what the cyber prompts (daily brief, major incidents, ransomware, breach disclosures, supply chain, ICS advisories, CVE triage, exploitation in the wild, threat actor profiles, attribution, outages, policy) would find for [SECTOR] and [ACTOR/CAMPAIGN] over [PERIOD]. Mark each item as victim-confirmed, authority-confirmed, vendor-reported, or attacker-claimed. Do not include exploit details."
+    - *Expected findings:* A top incidents table with confirmation status, newly exploited vulnerabilities and patch status, threat actor notes with attribution confidence and disagreements, outage or disruption causes with evidence strength, and new regulatory requirements.
+
+107. **Cross-domain cascade analysis:** "Using the findings for [EVENT] in [REGION], identify plausible cascading effects between domains, such as weather affecting power and communications, pandemic effects on supply chains and staffing, cyber incidents during disasters, or space weather affecting navigation. For each link, cite evidence that it is happening, label purely hypothetical links as such, and list the [ASSETS] most exposed."
+    - *Expected findings:* A cascade diagram or table (trigger, mechanism, affected system, evidence level), with a clear split between documented effects and plausible but unverified ones, plus the assets and services most at risk.
+
+108. **Indicators and warnings dashboard:** "Build an indicators dashboard for [WATCHLIST] across the five domains. For each indicator, list the data source, current reading, the [THRESHOLDS] that would trigger escalation, last update time, and how often the source updates. Flag any indicator with stale or unreliable data."
+    - *Expected findings:* A table of 15-30 indicators grouped by domain with status (normal, elevated, critical, no data), update cadence, and the single most important change since the last check.
+
+109. **Confidence and gaps audit:** "Review these outputs [OUTPUTS] produced for [DECISION]. For every key claim, list the source, whether it is primary or secondary, whether sources are independent, the confidence level, and what would change the assessment. Then list the most important unknowns and the open-source collection that would reduce them."
+    - *Expected findings:* A claim-by-claim confidence table, a count of independent sources behind each major judgment, a ranked list of unanswered questions, and a short collection plan.
+
+110. **Executive roll-up (BLUF):** "Write a one-page executive brief for [AUDIENCE] covering [PERIOD], based on the world, weather, space, pandemic, and cyber findings, to support [DECISION]. Start with the bottom line up front in two sentences, then give the five most important developments, risks and opportunities, confidence levels, key uncertainties, and the next three things to watch. Use plain language and cite sources with dates."
+    - *Expected findings:* A single page with a BLUF, five ranked developments, a risk list with likelihood and impact language, confidence ratings, and watch items with dates, with every claim traceable to a source.
+
 ---
 
-## 5. 50 AI Prompt Templates: Technology and Capability Developments
+## 5. 60 AI Prompt Templates: Technology and Capability Developments
 
 **Scope note:** These prompts focus on **public, professional, and organizational information**: publications, patents, filings, products, procurement, hiring signals, and public statements. For individuals, restrict research to public professional activity (researchers, executives, officials, public figures), not private lives.
 
@@ -533,9 +581,56 @@ Capture pages, media, and data in durable form (screenshots with URLs and timest
 49. **Technology diffusion tracking:** "Track how [TECHNOLOGY] is spreading across countries and sectors using adoption data, import/export figures, standards uptake, and open-source forks. Identify leaders and laggards."
 50. **Red-team the assessment:** "Here is my assessment of [ORGANIZATION/COUNTRY]'s capability in [FIELD]: [YOUR SUMMARY]. Act as a skeptical analyst: identify weak assumptions, missing evidence, alternative explanations, and what additional open-source collection would test them."
 
+### 5.5 Summary and Roll-Up Prompts (Prompts 51-60)
+
+These ten prompts condense the 50 technology and capability templates above into summaries, using only the most important bracketed values. "Expected findings" describes the *shape* of a good answer, not real data; actual results depend on the date, the sources the AI can reach, and your values. Reuse the footer from the start of this section.
+
+| Roll-up | Condenses | Key values to fill in |
+|---|---|---|
+| 51 Master brief | Prompts 1-50 | `[TECHNOLOGY AREA]`, `[ENTITIES]`, `[PERIOD]` |
+| 52 Country posture | Prompts 1-15 | `[COUNTRIES]`, `[TECHNOLOGY AREA]`, `[PERIOD]` |
+| 53 Company | Prompts 16-33 | `[COMPANY]`, `[TECHNOLOGY]`, `[PERIOD]` |
+| 54 Public figures and institutions | Prompts 34-42 | `[RESEARCHER/EXECUTIVE/LAB]`, `[FIELD]` |
+| 55 Emerging technology | Prompts 43-50 | `[TECHNOLOGY]`, `[FIELD]` |
+| 56 Competitive comparison | Prompts 1-33 | `[ENTITIES A/B/C]`, `[CRITERIA]` |
+| 57 Claims versus evidence | Prompts 24, 44-48 | `[CLAIMS]`, `[TECHNOLOGY]` |
+| 58 Weak-signal dashboard | Prompts 4, 20-23, 46 | `[FIELD]`, `[SIGNAL SOURCES]` |
+| 59 Dependency map | Prompts 5, 8, 27, 33 | `[COMPONENT]`, `[COUNTRY]`, `[COMPANY]` |
+| 60 Executive tech watch | Prompts 1-50 | `[AUDIENCE]`, `[PERIOD]`, `[DECISION]` |
+
+51. **Master technology and capability brief:** "Act as an OSINT analyst. For [TECHNOLOGY AREA], compare [ENTITIES] (countries, companies, institutions) over [PERIOD] by running the equivalent of the country, company, public-figure, and emerging-technology prompt groups. Report the most important developments, who leads and who is catching up, and what is announced versus demonstrated versus deployed. Cite sources with dates and give confidence levels."
+    - *Expected findings:* A ranked list of developments, a leader/challenger table with evidence for each rating, a short list of announced-but-unproven claims, and the top gaps in public information.
+
+52. **Country posture roll-up:** "Summarize what the country-level prompts (national strategy, budgets, research output, patents, export controls, modernization, procurement, infrastructure, partnerships, talent, standards, tests, cyber indicators) would find for [COUNTRIES] in [TECHNOLOGY AREA] over [PERIOD]. Use official documents first and separate stated goals from observed activity."
+    - *Expected findings:* A side-by-side country table (strategy, spending, output, capacity, partnerships), notable tests or procurements with dates, regulatory moves, and a note on which figures are official versus estimated.
+
+53. **Company roll-up:** "Summarize what the company prompts (profile, announcements, filings, earnings calls, patents, publications, hiring, open-source activity, funding, M&A, suppliers, contracts, competitors, roadmap, security history) would find for [COMPANY] in [TECHNOLOGY] over [PERIOD]. Mark each item as company-stated, regulator-filed, independently verified, or rumored."
+    - *Expected findings:* A one-page company dossier: what it builds, who funds and buys from it, recent milestones, signals of direction (patents, hiring, code), risks, and competitor context.
+
+54. **Public figures and institutions roll-up:** "Summarize the public professional record of [RESEARCHER/EXECUTIVE/LAB] in [FIELD] as the public-figure prompts would find it: publications, talks, grants, collaborations, public statements, hearings, and standards involvement. Use only on-the-record professional sources and do not research private life."
+    - *Expected findings:* A timeline of publications and statements, main technical themes, key collaborators and funders, and where public positions have changed.
+
+55. **Emerging technology roll-up:** "Summarize what the emerging-technology prompts (state of the art, hype versus reality, technology readiness, weak signals, dual-use debates, benchmarks, diffusion) would find for [TECHNOLOGY] in [FIELD]. Do not provide technical instructions that would enable harm."
+    - *Expected findings:* A state-of-the-art summary, leading organizations, an estimated readiness level with supporting evidence, realistic timelines per credible experts, benchmark caveats, and adoption trends.
+
+56. **Competitive comparison:** "Create a comparison of [ENTITIES A/B/C] across [CRITERIA] (for example R&D spending, patents, publications, manufacturing capacity, talent, deployment). For each cell give the figure, year, and source, and mark estimates. Then say who is ahead on which criterion and how confident you are."
+    - *Expected findings:* A comparison table with a source and year in every cell, a short interpretation per criterion, and a list of cells where data was missing or not comparable.
+
+57. **Claims versus evidence audit:** "List the main public claims about [TECHNOLOGY] made by [ENTITIES]. For each, show the supporting evidence, independent validation, known limitations, and whether it is marketing, a research result, or a deployed capability. Rate each claim Supported, Partly supported, Unsupported, or Unverifiable."
+    - *Expected findings:* A claims table with ratings and reasoning, a count of claims backed only by the claimant, and the tests or data that would settle the open claims.
+
+58. **Weak-signal dashboard:** "Build a dashboard of early indicators for breakthroughs or shifts in [FIELD] using [SIGNAL SOURCES] (preprints, patents, open-source activity, hiring, funding, procurement). For each signal, give the source, current reading, why it matters, its reliability, and the date. Warn about signals that are easy to misread."
+    - *Expected findings:* A table of 10-20 signals with direction (rising, flat, falling), reliability ratings, the three most meaningful changes since the last check, and caveats.
+
+59. **Dependency and supply chain map:** "Map the publicly known dependencies for [COMPONENT] linking [COUNTRY] and [COMPANY]: suppliers, manufacturing locations, key materials or tools, export controls, and alternatives. Note which links are documented and which are inferred."
+    - *Expected findings:* A dependency table or graph with evidence level per link, chokepoints, regulatory constraints with dates, and the sources behind each.
+
+60. **Executive technology watch:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]: bottom line in two sentences, the five most important capability developments, who is ahead, key uncertainties, confidence levels, and the next three things to watch. Use plain language and cite sources with dates."
+    - *Expected findings:* A single page with a BLUF, five ranked developments, a short risks and opportunities list, confidence ratings, and dated watch items.
+
 ---
 
-## 6. 50 AI Prompt Templates: News and Claims on Social Media
+## 6. 60 AI Prompt Templates: News and Claims on Social Media
 
 **How to use:** Social platforms restrict scraping and many have limited or paid research access, so an AI model usually cannot see live feeds on its own. Choose the approach that fits your setup:
 
@@ -615,9 +710,105 @@ Key cautions: **engagement is not truth** (likes, shares, and views measure atte
 49. **Red-team my conclusion:** "Here is my assessment of what happened and what people believe: [SUMMARY]. Challenge it. What biases (sampling, platform, language, confirmation) might I have, what alternative explanations exist, and what additional collection would test them?"
 50. **Public-facing explainer:** "Write a clear, neutral, 300-word explainer for non-experts on '[VIRAL CLAIM]': what is being claimed, what is known, what is not known, how we checked, and what to look for next. Include source links and avoid repeating the false claim in the headline."
 
+### 6.7 Summary and Roll-Up Prompts (Prompts 51-60)
+
+These ten prompts condense the 50 social media templates above into summaries, using only the most important bracketed values. "Expected findings" describes the *shape* of a good answer, not real data. Remember the cautions at the top of this section: engagement is not truth, trending lists can be manipulated, and a sample of posts is not public opinion.
+
+| Roll-up | Condenses | Key values to fill in |
+|---|---|---|
+| 51 Master brief | Prompts 1-50 | `[TOPIC]`, `[PLATFORMS]`, `[PERIOD]` |
+| 52 Trending stories | Prompts 1-10 | `[PLATFORMS]`, `[REGION]`, `[PERIOD]` |
+| 53 Claims and fact-checks | Prompts 11-22 | `[TOPIC]`, `[CLAIMS]` |
+| 54 Sources and networks | Prompts 23-31 | `[TOPIC]`, `[ACCOUNT SET]` |
+| 55 Media verification | Prompts 32-38 | `[MEDIA ITEMS]`, `[EVENT]` |
+| 56 Narratives and sentiment | Prompts 39-45 | `[TOPIC]`, `[LANGUAGES]` |
+| 57 Monitoring status | Prompts 46-50 | `[TOPIC]`, `[KEYWORDS]`, `[THRESHOLDS]` |
+| 58 Claim lifecycle | Prompts 4, 12, 19, 27 | `[CLAIM]` |
+| 59 Social versus official reality gap | Prompts 11, 20, 22 | `[EVENT]`, `[OFFICIAL SOURCES]` |
+| 60 Executive social briefing | Prompts 1-50 | `[AUDIENCE]`, `[PERIOD]`, `[DECISION]` |
+
+51. **Master social media news brief:** "For [TOPIC] across [PLATFORMS] over [PERIOD], run the equivalent of the trending, fact-checking, source analysis, verification, narrative, and monitoring prompt groups. Report what people are discussing most, which claims are circulating, which are true or false, who is amplifying them, and what to watch next. State your sample, how it was gathered, and its biases."
+    - *Expected findings:* A ranked list of stories and claims with verdicts, an account-type breakdown of amplifiers, the main narratives, flagged media items, and a clear statement of sampling limits.
+
+52. **Trending stories roll-up:** "Summarize what the trending-story prompts (top stories, cross-platform comparison, rising versus established, origin trace, geography of attention, hashtags, who is talking, overlooked stories) would find for [PLATFORMS] in [REGION] over [PERIOD]. Say how you measured discussion volume or engagement."
+    - *Expected findings:* A top-10 story list with a one-line summary and engagement basis, differences between platforms, rising versus sustained topics, and a list of stories with high attention but weak reliable coverage, and the reverse.
+
+53. **Claims and fact-check roll-up:** "Extract the major claims about [TOPIC] from [CLAIMS/POSTS] and report what the fact-checking prompts would find: the earliest appearance, primary source, supporting and contradicting evidence, existing fact-checks, and a rating (Supported, Partly supported, Unsupported, Contradicted, Unverifiable) with confidence."
+    - *Expected findings:* A claim table with origin, evidence, rating, and links to primary sources and published fact-checks, plus claims that could not be verified and why.
+
+54. **Source and network roll-up:** "For [TOPIC], summarize what the source, account, and network prompts would find about [ACCOUNT SET]: types of accounts, credibility of linked sites, coordination indicators, state-affiliation labels, and how claims moved between communities. Use indicators, not accusations, and do not label individuals as bots."
+    - *Expected findings:* A breakdown of amplifier categories, notes on coordination indicators with innocent alternative explanations, domain reputation notes, and a community map.
+
+55. **Media verification roll-up:** "Summarize the verification status of [MEDIA ITEMS] related to [EVENT]: earliest upload, geolocation clues, chronolocation clues, signs of manipulation or AI generation, and corroborating footage. Treat detection tools as weak evidence and say what remains unverified."
+    - *Expected findings:* A per-item verdict (verified, miscaptioned, old content, unverified, manipulated) with the specific clues behind it and the next verification steps.
+
+56. **Narrative and sentiment roll-up:** "Summarize the main narratives about [TOPIC] in [LANGUAGES], including framing, emotional tone, communities pushing each narrative, recurring false themes with rebuttals, public questions, and any real-world effects observed. Explain the limits of sentiment estimates."
+    - *Expected findings:* A narrative inventory with core claims and promoters, a myths-versus-facts list, the most common public questions, and a caution on sampling and sarcasm.
+
+57. **Monitoring status roll-up:** "Report the status of the monitoring plan for [TOPIC] using [KEYWORDS] and [THRESHOLDS]: what triggered alerts, what was verified, what is still unverified, query changes needed to cut noise, and the next reporting date."
+    - *Expected findings:* An alert log with verification status, a refined keyword list with exclusions, noise sources, and a short list of actions for the next cycle.
+
+58. **Claim lifecycle report:** "Trace [CLAIM] from first appearance to now: origin, early amplifiers, mainstream pickup, official responses, fact-checks, corrections, and current persistence. Show a timeline with sources and say whether the correction reached the same audience as the claim."
+    - *Expected findings:* A dated timeline, a diagram of how the claim spread, the point where it crossed into mainstream coverage, and evidence on whether corrections caught up.
+
+59. **Social versus official reality gap:** "For [EVENT], compare what social media claims with what [OFFICIAL SOURCES] and reliable reporting say. List the points that match, the points that conflict, and the claims that go beyond available evidence. Do not assume official statements are complete or social posts are false."
+    - *Expected findings:* A match/conflict table, a list of claims awaiting confirmation, and notes on where official information is delayed or limited.
+
+60. **Executive social media briefing:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]: bottom line first, the five most consequential stories or claims, their verification status, risks from false or misleading content, confidence levels, and what to watch next. Use neutral language and cite sources with dates."
+    - *Expected findings:* A single page with a BLUF, five ranked items with verdicts, a short risk list, confidence ratings, and watch items with dates.
+
 ---
 
-## 7. 50 Pieces of Wisdom for Practicing OSINT
+## 7. 10 AI Prompt Templates: Combined Roll-Ups for Sections 4, 5, and 6
+
+These ten prompts combine events (Section 4), technology and capability developments (Section 5), and social media news and claims (Section 6) into cross-cutting summaries, using only the most important bracketed values. "Expected findings" describes the *shape* of a good answer, not real data. Reuse the footers from Sections 4 to 6, and keep the same standard: every claim cited, every judgment with a confidence level.
+
+| # | Roll-up | Combines | Key values to fill in |
+|---|---|---|---|
+| 1 | Grand master brief | Sections 4, 5, 6 | `[REGION]`, `[TOPIC]`, `[PERIOD]` |
+| 2 | Event versus narrative gap | 4 and 6 | `[EVENT]`, `[PLATFORMS]` |
+| 3 | Capability claims reality check | 5 and 6 | `[TECHNOLOGY]`, `[ENTITIES]` |
+| 4 | Event impact on technology and supply chains | 4 and 5 | `[EVENT]`, `[REGION]`, `[COMPONENT]` |
+| 5 | Cyber, technology, and disinformation convergence | 4.5, 5, 6 | `[CAMPAIGN/INCIDENT]`, `[SECTOR]` |
+| 6 | Health, technology, and misinformation | 4.4, 5, 6 | `[DISEASE]`, `[INTERVENTION]` |
+| 7 | Space events, capabilities, and online narratives | 4.3, 5, 6 | `[PROGRAM/ACTOR]`, `[MISSION]` |
+| 8 | Country or organization dossier | 4, 5, 6 | `[COUNTRY/ORGANIZATION]`, `[PERIOD]` |
+| 9 | Unified indicators, warnings, and confidence audit | 4, 5, 6 | `[WATCHLIST]`, `[THRESHOLDS]` |
+| 10 | Executive combined brief | 4, 5, 6 | `[AUDIENCE]`, `[PERIOD]`, `[DECISION]` |
+
+1. **Grand master brief:** "Act as an OSINT analyst. For [REGION] and [TOPIC] over [PERIOD], combine (a) what is happening in the world, weather, space, pandemic, and cyber domains, (b) the technology and capability developments that matter, and (c) what is being said and claimed on social media. Give the most important developments, how well each is verified, and how events, capabilities, and narratives affect one another. Cite sources with dates and give confidence levels."
+   - *Expected findings:* A ranked list of developments tagged by domain, a verification status for each, a short section on cross-links (for example an event driving a narrative), and a list of the biggest information gaps.
+
+2. **Event versus narrative gap analysis:** "For [EVENT], compare the verified facts from official and reliable sources with the narratives circulating on [PLATFORMS]. Show which claims match the facts, which contradict them, which are unverifiable, and how quickly each spread. Identify what is driving the gap (delay, confusion, rumor, deliberate manipulation) and say how sure you are."
+   - *Expected findings:* A match/conflict table, a timeline of facts versus narrative spread, an assessment of likely drivers of the gap, and recommended verification steps.
+
+3. **Capability claims reality check:** "Take the public claims about [TECHNOLOGY] made by or about [ENTITIES] in news and on social media. For each, compare with filings, publications, benchmarks, independent tests, and official statements. Rate the claim, say where the exaggeration or confusion started, and note what evidence would settle it."
+   - *Expected findings:* A claims table with ratings, sources that originated or amplified exaggerated claims, and a short list of tests or data that would resolve disputes.
+
+4. **Event impact on technology and supply chains:** "Assess how [EVENT] in [REGION] (disaster, conflict, outbreak, cyber incident, policy change) is affecting [COMPONENT] and the companies and countries that depend on it. Use event reporting, company filings, trade data, and official notices. Separate documented effects from plausible but unconfirmed ones."
+   - *Expected findings:* An impact table (entity, effect, evidence, date), a dependency map, a list of documented effects versus speculation, and indicators that would show worsening or recovery.
+
+5. **Cyber, technology, and disinformation convergence:** "For [CAMPAIGN/INCIDENT] affecting [SECTOR], combine the public cyber reporting, the technology and vendors involved, and the online narratives about it (including attacker claims and rumors). Mark each statement as victim-confirmed, authority-confirmed, vendor-reported, or attacker-claimed, and note any influence or hack-and-leak element. Do not include exploit details."
+   - *Expected findings:* A confirmation-status table, a timeline of disclosure versus narrative spread, notes on attribution confidence, and a list of claims that should not be repeated until confirmed.
+
+6. **Health, technology, and misinformation:** "For [DISEASE] and [INTERVENTION] (vaccine, treatment, test, or tool), summarize the outbreak status, the public state of the technology (approvals, trials, supply, performance), and the main misleading claims circulating online with the evidence for each. This is situational awareness, not medical advice."
+   - *Expected findings:* A status summary with data dates, a table of intervention evidence and regulatory status, a myths-versus-facts list with sources, and indicators to watch.
+
+7. **Space events, capabilities, and online narratives:** "For [PROGRAM/ACTOR] and [MISSION], combine the verified launch and mission status, the public capability picture (program goals, budgets, partners, track record), and the claims and rumors spreading on social media. Separate operator statements from independent tracking and analyst assessments."
+   - *Expected findings:* A mission status table, a capability summary with evidence quality, and a list of viral claims with ratings.
+
+8. **Country or organization dossier:** "Build a dossier on [COUNTRY/ORGANIZATION] for [PERIOD] covering: recent events affecting it (Section 4), its technology and capability developments (Section 5), and how it is portrayed and discussed online, including state-linked or coordinated messaging (Section 6). Use public professional and official sources only, and do not research private individuals."
+   - *Expected findings:* A structured dossier with a timeline, a capability table with evidence levels, an online narrative map, and a list of unknowns.
+
+9. **Unified indicators, warnings, and confidence audit:** "Create one watchlist for [WATCHLIST] across events, capability developments, and social signals, with the data source, current reading, [THRESHOLDS] for escalation, update frequency, and reliability for each indicator. Then audit the confidence of the key judgments: independent source counts, conflicts, and what would change the assessment."
+   - *Expected findings:* A single indicator table grouped by domain with status levels, a confidence table for major judgments, and a ranked list of open questions with a collection plan.
+
+10. **Executive combined brief:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]. Start with the bottom line in two sentences. Then give the five most important developments across events, capabilities, and online narratives, how they connect, confidence levels, key uncertainties, and the next three things to watch. Use plain language and cite sources with dates."
+   - *Expected findings:* A single page with a BLUF, five ranked developments linked across domains, confidence ratings, and dated watch items, with every claim traceable to a source.
+
+---
+
+## 8. 50 Pieces of Wisdom for Practicing OSINT
 
 ### Mindset and Method
 1. **Start with the question, not the tool.** Define what decision your work supports.
@@ -681,11 +872,11 @@ Key cautions: **engagement is not truth** (likes, shares, and views measure atte
 
 ---
 
-## 8. Guidelines for Developing OSINT AI Agents
+## 9. Guidelines for Developing OSINT AI Agents
 
 An OSINT AI agent is a system (typically an LLM plus tools, memory, and workflow logic) that plans collection, retrieves public information, processes it, and produces analyzed, sourced outputs. The aim is to speed up the *human analyst*, not to replace judgment.
 
-### 8.1 Design Principles
+### 9.1 Design Principles
 1. **Human-in-the-loop by default.** Require analyst approval for consequential steps (publishing, escalating, contacting anyone, high-confidence attribution).
 2. **Evidence-first outputs.** Every claim must link to a source, with retrieval date and an excerpt or archived copy.
 3. **Calibrated uncertainty.** Agents should output confidence levels and explicitly list unknowns and conflicts.
@@ -694,7 +885,7 @@ An OSINT AI agent is a system (typically an LLM plus tools, memory, and workflow
 6. **Least privilege.** Give the agent only the tools and credentials it needs; read-only wherever possible.
 7. **Fail safe.** When unsure, the agent should say so, ask for clarification, or stop, rather than fabricate.
 
-### 8.2 Recommended Architecture
+### 9.2 Recommended Architecture
 - **Planner/Orchestrator:** Converts a requirement into a collection plan (sub-questions, sources, search strategies, stopping criteria).
 - **Collector agents/tools:** Specialized modules for web search, news APIs, social platform research APIs, imagery catalogs, ADS-B/AIS APIs, corporate registries, code repositories, and document retrieval.
 - **Processor:** Cleans, deduplicates, translates, extracts entities, normalizes dates/time zones/coordinates, and hashes and stores raw artifacts.
@@ -704,15 +895,15 @@ An OSINT AI agent is a system (typically an LLM plus tools, memory, and workflow
 - **Reporter:** Generates structured outputs (briefs, tables, maps, timelines) in analyst-defined formats.
 - **Human review interface:** Shows sources side by side, lets analysts accept, reject, or edit findings, and records feedback.
 
-### 8.3 Data Handling and Provenance
+### 9.3 Data Handling and Provenance
 - Store each artifact with: URL, retrieval timestamp, content hash, archived copy or WARC, source type, and retrieval method.
 - Track **source reliability** and **information credibility** as separate fields.
 - Preserve original language and add translations as a labeled derivative.
 - Keep **time zone and coordinate reference system** metadata with all events and locations.
 - Support **retention limits and deletion** for personal data in accordance with law and policy.
-- Treat all retrieved content as **untrusted input** (see 8.5).
+- Treat all retrieved content as **untrusted input** (see 9.5).
 
-### 8.4 Prompting and Reasoning Guidelines for the Agent
+### 9.4 Prompting and Reasoning Guidelines for the Agent
 - Instruct the agent to **separate facts, reported claims, inferences, and speculation** in every output.
 - Require **citations at the claim level**, not just a list of sources at the end.
 - Require a **"what I could not verify"** section.
@@ -737,7 +928,7 @@ You are an OSINT research assistant supporting a human analyst.
 - If a request seems unlawful, unsafe, or outside scope, stop and explain.
 ```
 
-### 8.5 Security: Prompt Injection and Adversarial Content
+### 9.5 Security: Prompt Injection and Adversarial Content
 OSINT agents read untrusted internet content, which makes them a prime target.
 - **Prompt injection:** Web pages, PDFs, social posts, and metadata can contain hidden instructions. Treat all retrieved text as data. Separate system instructions from retrieved content, and never let retrieved text change tool permissions or goals.
 - **Tool-call guardrails:** Validate and allowlist domains, parameters, and actions. Require confirmation for any write action or credentialed action.
@@ -747,7 +938,7 @@ OSINT agents read untrusted internet content, which makes them a prime target.
 - **Secrets hygiene:** Keep API keys out of prompts and logs; rotate them regularly.
 - **Rate limits and etiquette:** Respect robots.txt, terms of service, and API limits.
 
-### 8.6 Legal, Ethical, and Governance Requirements
+### 9.6 Legal, Ethical, and Governance Requirements
 - Define **permitted use cases** and **prohibited uses** (e.g., stalking, harassment, doxxing, discrimination, unlawful surveillance).
 - Add **privacy safeguards:** minimize personal data, avoid sensitive attributes, and apply purpose limitation and retention schedules.
 - Conduct **risk and impact assessments** (including data protection assessments where required) before deployment.
@@ -757,7 +948,7 @@ OSINT agents read untrusted internet content, which makes them a prime target.
 - Consider **export controls and dual-use implications** for the agent's capabilities and outputs.
 - Establish a policy for **responsible disclosure** when you discover exposed sensitive data or vulnerabilities (notify the owner or relevant CERT rather than exploit or publish).
 
-### 8.7 Evaluation and Quality Assurance
+### 9.7 Evaluation and Quality Assurance
 - Build **test sets** of past investigations with known answers; measure accuracy, citation validity, and hallucination rate.
 - Track **citation faithfulness:** does the cited source actually support the claim?
 - Test **robustness** against injected instructions, conflicting sources, paywalls, language variation, and missing data.
@@ -766,7 +957,7 @@ OSINT agents read untrusted internet content, which makes them a prime target.
 - Re-evaluate whenever you change the model, tools, or data sources.
 - Keep a **feedback loop:** analysts' corrections should flow back into prompts, source weights, and tool configuration.
 
-### 8.8 Practical Build Roadmap
+### 9.8 Practical Build Roadmap
 | Phase | Goal | Key deliverables |
 |---|---|---|
 | 1. Scope | Define use case and limits | Requirements, legal review, prohibited-use list |
@@ -778,7 +969,7 @@ OSINT agents read untrusted internet content, which makes them a prime target.
 | 7. Evaluation | Quantify quality | Benchmarks, metrics dashboard |
 | 8. Operations | Safe, accountable use | Audit logs, training, governance, review cadence |
 
-### 8.9 Example Agent Workflow (Pseudocode)
+### 9.9 Example Agent Workflow (Pseudocode)
 
 ```text
 INPUT: Intelligence requirement R, scope constraints S, time window T
@@ -814,9 +1005,9 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 
 ---
 
-## 9. Appendix: Quick-Start Workflow and Checklists
+## 10. Appendix: Quick-Start Workflow and Checklists
 
-### 9.1 Seven-Step Personal OSINT Workflow
+### 10.1 Seven-Step Personal OSINT Workflow
 1. **Define** the question, audience, deadline, and constraints (legal/ethical).
 2. **Plan** sources, search strategies, and security setup (clean browser, VM, notes).
 3. **Collect** broadly, then narrowly; archive as you go.
@@ -825,7 +1016,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 6. **Report** findings with confidence levels, evidence, and limitations.
 7. **Review** what worked, update your playbook, and securely store or delete data.
 
-### 9.2 Pre-Publication Checklist
+### 10.2 Pre-Publication Checklist
 - [ ] Is every key claim backed by at least one primary or two independent sources?
 - [ ] Are dates, time zones, and locations double-checked?
 - [ ] Are media items verified (origin, date, location, edits)?
@@ -836,7 +1027,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 - [ ] Have I reviewed legal and ethical considerations?
 - [ ] Has a second person reviewed the work?
 
-### 9.3 Media Verification Mini-Checklist
+### 10.3 Media Verification Mini-Checklist
 - [ ] Reverse image/video search (multiple engines)
 - [ ] Find the earliest upload and uploader's history
 - [ ] Extract and examine metadata (knowing it is often stripped)
@@ -846,7 +1037,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 - [ ] Look for corroborating footage from other angles
 - [ ] Record all steps and results
 
-### 9.4 Source Reliability Quick Scale (Admiralty-Style)
+### 10.4 Source Reliability Quick Scale (Admiralty-Style)
 | Source rating | Meaning | Information rating | Meaning |
 |---|---|---|---|
 | A | Completely reliable | 1 | Confirmed by other sources |
@@ -856,7 +1047,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 | E | Unreliable | 5 | Improbable |
 | F | Cannot be judged | 6 | Cannot be judged |
 
-### 9.5 Suggested Learning Path
+### 10.5 Suggested Learning Path
 1. Read Bellingcat's guides and case studies; practice with their open exercises.
 2. Practice geolocation on public challenges (e.g., Quiztime-style exercises).
 3. Learn Google dorking, archive tools, and basic Python for data collection.
