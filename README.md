@@ -2,7 +2,7 @@
 
 *Open-Source Intelligence: concepts, tools, AI prompt templates, case studies, a learning pathway, field wisdom, and AI agent design.*
 
-**Version 2.0.0** · Last updated 2026-12-14 · Next review due 2027-03-14 · Links last verified 2026-12-14 (see 3.16) · Maintenance standards: Section 13
+**Version 2.1.0** · Last updated 2026-12-14 · Next review due 2027-03-14 · Links last verified 2026-12-14 (see 3.16) · Maintenance standards: Section 13
 
 ---
 
@@ -393,6 +393,99 @@ Verification confirms that a page existed and matched its description on that da
 | Oryx equipment loss list (Ukraine) | https://www.oryxspioenkop.com/2022/02/attack-on-europe-documenting-ukrainian.html | Verified | Companion list |
 
 **Verification backlog (names only, not yet link-verified).** These tools appear elsewhere in Section 3. Run the link checker (13.11) and confirm each in a browser before adding a link: NASA FIRMS, NASA Worldview, USGS Earthquake Hazards, National Hurricane Center, NOAA Space Weather Prediction Center, Copernicus Data Space Ecosystem, ADS-B Exchange, OpenSky Network, Global Fishing Watch, SEC EDGAR, OCCRP Aleph, OpenSanctions, ICIJ Offshore Leaks, Shodan, Censys, crt.sh, urlscan.io, CISA Known Exploited Vulnerabilities catalog, WHO Disease Outbreak News, Nextstrain, GISAID, TinEye, InVID-WeVerify, ExifTool, Wayback Machine, Trace Labs, and the fact-checking organizations in 3.14.
+
+### 3.17 AI Prompt: 20-Sentence Summary of the Websites and Tools in Section 3
+
+Use this prompt to get a compact, 20-sentence overview of what the sites and tools in Section 3 offer. Read Section 10 first: the quality of the result depends on your access mode and on checking the output.
+
+**How to use it**
+
+1. Copy the prompt below into your AI tool.
+2. Fill in the four bracketed values. For `[SOURCE LIST]`, paste the text of Sections 3.1 to 3.16 (or the part you want summarized).
+3. Pick the access mode: **A** (no tools), **B** (use only the pasted list), or **C** (the AI may search and open pages).
+4. Check the output with the self-check in step 5 of the prompt, and open any link it cites.
+
+**The prompt**
+
+```text
+You are an OSINT research analyst. Write a summary of exactly 20 sentences
+describing what a researcher can find in the websites and tools listed in the
+SOURCE LIST below.
+
+SOURCE LIST: [PASTE SECTIONS 3.1-3.16 OF Osintmd.md HERE]
+MODE: [A = no tools | B = use only the pasted list | C = you may search and open pages]
+AUDIENCE: [e.g., new analyst, team lead, journalist]
+FOCUS (optional): [e.g., weather and cyber; leave blank for balanced coverage]
+
+OUTPUT FORMAT
+- A numbered list from 1 to 20, with exactly one sentence per number.
+- No sub-bullets, no headings, and no sentence longer than 35 words.
+- Plain language for the stated AUDIENCE. Paraphrase; do not quote any
+  source text of 15 words or more.
+
+SENTENCE PLAN (follow this order; if FOCUS is set, give more of the 20
+sentences to the focus areas and fewer to the rest, still totaling 20)
+ 1. Meta-resources and communities (3.1): what they offer a beginner.
+ 2. Search and web discovery, including archives and alerts (3.2).
+ 3. News, events, and conflict data (3.3): what kinds of records they hold.
+ 4. Humanitarian, think-tank, and statistical sources in 3.3: what they add.
+ 5. Weather, climate, and natural hazards (3.4).
+ 6. Space and astronomy (3.5).
+ 7. Satellite and aerial imagery (3.6): what can be observed and how often.
+ 8. Maritime and aviation tracking (3.7).
+ 9. Geolocation and media verification (3.8).
+10. Social media and messaging research (3.9).
+11. Corporate, financial, and legal records (3.10).
+12. Technical infrastructure, for authorized and defensive use (3.11).
+13. Technology, defense, and capability research (3.12).
+14. Analysis, organization, and workflow tools (3.13).
+15. Pandemics, outbreaks, and public health (3.14).
+16. Cyber events and threat intelligence (3.15).
+17. The verified link directory (3.16): what Verified and Corroborated mean.
+18. Cost, registration, and access limits that a researcher should expect.
+19. Legal, ethical, and operational security cautions for using these tools.
+20. How to start: which two or three resources to try first, and the need to
+    verify everything found.
+
+RULES
+1. Use only tools and sites that appear in the SOURCE LIST. Do not add tools.
+2. In each sentence, name at least two tools from that category when the
+   category has two or more, and say what kind of information they hold.
+3. Do not invent features, prices, statistics, release dates, or URLs.
+4. If MODE is A or B, describe only what the SOURCE LIST says. If MODE is A
+   and the list is thin on a point, say "the list does not say".
+5. If MODE is C, open the pages you describe. For any page you could not
+   open, say it was not verified. Cite each URL you opened with the date.
+6. State registration, payment, or access limits only when the SOURCE LIST
+   states them or you verified them.
+7. Neutral tone. No endorsements, rankings, or claims that a tool is "best".
+8. If you cannot complete any part, say which part and why instead of guessing.
+
+SELF-CHECK (print after the 20 sentences, outside the count)
+- Sentence count: [number]
+- Categories covered: [list 3.1-3.16 numbers that were covered]
+- Tools named: [number], with any SOURCE LIST tools left out
+- Claims not supported by the SOURCE LIST: [list, or "none"]
+```
+
+**Variants**
+
+- **Focused variant.** To summarize a single subsection (for example 3.15), replace the sentence plan with: "One sentence per group of tools in the section (government advisories, vulnerability data, threat research, indicators, incident tracking, outages, news, frameworks), followed by sentences on cost and access, legal and ethical cautions, verification, and how to start, for a total of exactly 20."
+- **Split variant (long lists).** If the AI cannot take the whole list at once, run the prompt twice with `[SOURCE LIST]` set to 3.1-3.8 and then 3.9-3.16, and ask for exactly 10 sentences each, using the matching items of the plan. Then ask the AI to merge them into one 20-sentence summary without adding new claims.
+- **Currency variant (Mode C only).** Add: "For each category, state one thing you confirmed on a live page today and one thing you could not confirm."
+- **Beginner variant.** Add: "Define any technical term in the same sentence, using no more than 8 extra words."
+
+**Expected findings.** A numbered list of 20 sentences that moves from general tools, through each domain (events, weather, space, imagery, transport, verification, social media, records, infrastructure, technology, analysis, health, cyber), to the verified directory, practical limits, ethics, and a first-steps recommendation, followed by a short self-check. It describes the kinds of information each category holds, not current data from those sites.
+
+**Common problems and fixes**
+
+| Problem | Likely cause | Fix |
+|---|---|---|
+| More or fewer than 20 sentences | Model merged or split sentences | Ask it to renumber and rewrite so each number holds exactly one sentence |
+| Tools that are not in Section 3 appear | The model filled gaps from memory | Re-run with Rule 1 emphasized, or ask it to delete anything not in the list |
+| Features or prices that look invented | Hallucination, common in Mode A | Use Mode B or C and check the tool's own site |
+| Generic sentences with no tool names | Weak instruction following | Ask it to rewrite each sentence to name at least two tools |
+| Cited links do not open | Fabricated or outdated URLs | Run the link checker in 13.11 and keep only links that open |
 
 ---
 
@@ -1519,7 +1612,7 @@ Keep a control block at the top of the file and update it with every release.
 ```yaml
 ---
 title: "The OSINT Field Guide"
-version: 2.0.0
+version: 2.1.0
 status: released          # draft | review | released | deprecated
 last_updated: 2026-12-14
 next_review_due: 2027-03-14
@@ -1536,6 +1629,7 @@ Record every release, newest first. Group entries as Added, Changed, Fixed, Remo
 
 | Version | Date | Summary |
 |---|---|---|
+| 2.1.0 | 2026-12-14 | **Added** 3.17, a reusable AI prompt that produces a 20-sentence summary of the websites and tools in Section 3, with a sentence plan, a self-check, and variants for each access mode. |
 | 2.0.0 | 2026-12-14 | **Added** verified link directory (3.16) with verification statuses; AI access and capability limitations (Section 10); six real case studies (Section 11); beginner-to-advanced learning pathway (Section 12); versioning and maintenance standards (Section 13) and a link-checker script. **Changed** inline links added to selected tools in Section 3; appendix renumbered from Section 10 to Section 14; document control header added. |
 | 1.0.0 | Baseline | Sections 1-10 of the prior file: introduction, concepts, tools (3.1-3.15), prompt templates (Sections 4-7 including roll-ups), wisdom, AI agent guidelines, and appendix. |
 
