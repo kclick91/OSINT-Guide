@@ -1,8 +1,8 @@
 # The OSINT Field Guide
 
-*Open-Source Intelligence: concepts, tools, AI prompt templates, case studies, a learning pathway, field wisdom, and AI agent design.*
+*Open-Source Intelligence: concepts, tools, AI prompt templates, case studies, a learning pathway, field wisdom, and AI agent design. This edition adds a focus on surprise.*
 
-**Version 2.1.0** · Last updated 2026-12-14 · Next review due 2027-03-14 · Links last verified 2026-12-14 (see 3.16) · Maintenance standards: Section 13
+**Version 2.2.0** · Last updated 2026-12-27 · Next review due 2027-03-14 · Links last verified 2026-12-14 (see 3.16) · Maintenance standards: Section 13
 
 ---
 
@@ -15,6 +15,7 @@
 - [5. 60 AI Prompt Templates: Technology and Capability Developments](#5-60-ai-prompt-templates-technology-and-capability-developments)
 - [6. 60 AI Prompt Templates: News and Claims on Social Media](#6-60-ai-prompt-templates-news-and-claims-on-social-media)
 - [7. 10 AI Prompt Templates: Combined Roll-Ups for Sections 4, 5, and 6](#7-10-ai-prompt-templates-combined-roll-ups-for-sections-4-5-and-6)
+- [7A. 25 AI Prompt Templates: Surprise News, Events, Results, and Technology](#7a-25-ai-prompt-templates-surprise-news-events-results-and-technology)
 - [8. 50 Pieces of Wisdom for Practicing OSINT](#8-50-pieces-of-wisdom-for-practicing-osint)
 - [9. Guidelines for Developing OSINT AI Agents](#9-guidelines-for-developing-osint-ai-agents)
 - [10. AI Access and Capability Limitations](#10-ai-access-and-capability-limitations)
@@ -41,7 +42,13 @@
 **The intelligence cycle (used throughout this guide)**
 Direction/Requirements → Collection → Processing → Analysis → Dissemination → Feedback.
 
-### What Is New in Version 2.0
+### What Is New in Version 2.2
+
+1. **25 surprise prompts** (Section 7A) with a definition of surprise and an S1-S4 rating scale.
+2. **All 40 roll-up prompts** (4.6, 5.5, 6.7, and 7) now look for surprises.
+3. **Supporting updates:** an AI limitation on surprising events (10.2) and a surprise triage checklist (14.6).
+
+### What Was New in Version 2.0
 
 1. **Verified hyperlinks to tools** (3.16 and inline links in Section 3), with clear *Verified* and *Corroborated* statuses.
 2. **AI access and capability limitations** (Section 10): what AI models can reach, where they fail, and how to verify their output.
@@ -621,9 +628,11 @@ SELF-CHECK (print after the 20 sentences, outside the count)
 
 These ten prompts condense the 100 templates above into summaries. Each one asks the AI to run (or draw on) the relevant group of templates using only the **most important bracketed values**, then report what those prompts would find. For each, "Expected findings" describes the *shape* of a good answer. It is not real data: the actual findings depend on the date, the sources the AI can reach, and the values you fill in.
 
+**Surprise coverage (2.2.0).** Each roll-up below also looks for news, events, results, and technology that departed from expectations, using the definition and S1-S4 scale in Section 7A. Expected findings add the prior expectation, the outcome, and the rating, or state that nothing met the bar.
+
 | Roll-up | Condenses | Key values to fill in |
 |---|---|---|
-| 101 Master brief | Prompts 1-100 | `[REGION]`, `[PERIOD]`, `[SECTOR]`, `[TOP N]` |
+| 101 Master brief | Prompts 1-100, S1 | `[REGION]`, `[PERIOD]`, `[SECTOR]`, `[TOP N]` |
 | 102 World events | Prompts 1-20 | `[REGION/COUNTRY]`, `[CRISIS]`, `[PERIOD]` |
 | 103 Weather and hazards | Prompts 21-37 | `[REGION]`, `[HAZARD TYPES]`, `[PERIOD]` |
 | 104 Space | Prompts 38-50 | `[ACTORS]`, `[ORBITAL REGIME]`, `[PERIOD]` |
@@ -634,34 +643,34 @@ These ten prompts condense the 100 templates above into summaries. Each one asks
 | 109 Confidence and gaps audit | Outputs of any prompt | `[OUTPUTS]`, `[DECISION]` |
 | 110 Executive roll-up | Prompts 1-100 | `[AUDIENCE]`, `[PERIOD]`, `[DECISION]` |
 
-101. **Master situational awareness brief:** "Act as an OSINT analyst. For [REGION] over [PERIOD], run the equivalent of the world, weather, space, pandemic, and cyber prompt groups, focusing on [SECTOR]. Report the [TOP N] most decision-relevant developments across all five domains, ranked by impact and urgency. For each, give what happened, source and date, confirmed versus claimed, confidence, and what to watch next."
+101. **Master situational awareness brief:** "Act as an OSINT analyst. For [REGION] over [PERIOD], run the equivalent of the world, weather, space, pandemic, and cyber prompt groups, focusing on [SECTOR]. Report the [TOP N] most decision-relevant developments across all five domains, ranked by impact and urgency. For each, give what happened, source and date, confirmed versus claimed, confidence, and what to watch next. Flag any development that broke from expectations, with the expectation, outcome, and S1-S4 rating."
     - *Expected findings:* A ranked list of 5-10 developments with a one-line "so what" each, a short per-domain status (stable, worsening, improving, unknown), a table of conflicts between sources, and a list of domains where no reliable information was found.
 
-102. **World events roll-up:** "Summarize what the world-event prompts (situation snapshot, timeline, actor mapping, escalation indicators, casualty figures, sanctions, humanitarian needs, maritime and airspace, diplomacy, disinformation) would find for [REGION/COUNTRY] and [CRISIS] over [PERIOD]. Give one paragraph per theme, then a timeline of the 10 key events and a list of escalation indicators with current status."
+102. **World events roll-up:** "Summarize what the world-event prompts (situation snapshot, timeline, actor mapping, escalation indicators, casualty figures, sanctions, humanitarian needs, maritime and airspace, diplomacy, disinformation) would find for [REGION/COUNTRY] and [CRISIS] over [PERIOD]. Give one paragraph per theme, then a timeline of the 10 key events and a list of escalation indicators with current status. Add a surprises theme covering unexpected political, diplomatic, and security turns and any published warnings (S1, S6, S7)."
     - *Expected findings:* A situation snapshot, an actor table (goals, actions, alliances), a dated timeline, a range of casualty or damage figures with reasons they differ, a list of new sanctions or measures, humanitarian needs from UN sources, and flagged disinformation themes.
 
-103. **Weather and hazards roll-up:** "Summarize what the weather, climate, and natural hazard prompts (severe weather alerts, storms, floods, wildfires, earthquakes, volcanoes, heat or cold, drought, air quality, disaster response) would find for [REGION] over [PERIOD], limited to [HAZARD TYPES]. Use official agencies first and state the data timestamp for every figure."
+103. **Weather and hazards roll-up:** "Summarize what the weather, climate, and natural hazard prompts (severe weather alerts, storms, floods, wildfires, earthquakes, volcanoes, heat or cold, drought, air quality, disaster response) would find for [REGION] over [PERIOD], limited to [HAZARD TYPES]. Use official agencies first and state the data timestamp for every figure. Highlight events that departed sharply from official forecasts or baselines, including late revisions (S8)."
     - *Expected findings:* A hazard-by-hazard table (current status, official severity, timing, area affected), infrastructure impacts reported by utilities and authorities, an outlook for the next period, and a list of data gaps such as missing gauges or cloud-obscured imagery.
 
-104. **Space roll-up:** "Summarize what the space prompts (launch schedule and outcomes, satellite identification, constellations, space weather, reentries, conjunctions, near-Earth objects, mission status, national programs, policy) would find for [ACTORS] in [ORBITAL REGIME] over [PERIOD]. Separate operator-reported facts from independent tracker observations."
+104. **Space roll-up:** "Summarize what the space prompts (launch schedule and outcomes, satellite identification, constellations, space weather, reentries, conjunctions, near-Earth objects, mission status, national programs, policy) would find for [ACTORS] in [ORBITAL REGIME] over [PERIOD]. Separate operator-reported facts from independent tracker observations. Call out unplanned outcomes, anomalies, and sudden announcements against the published schedule or forecast (S1, S8)."
     - *Expected findings:* A launch table (done and upcoming), notable orbital events, a space weather status with expected impacts, a short comparison of the named programs, regulatory or policy changes, and open questions where operators and trackers disagree.
 
-105. **Pandemic and public health roll-up:** "Summarize what the pandemic prompts (outbreak brief, official alerts, event-based signals, case reconciliation, wastewater and sentinel data, variants, zoonotic signals, risk assessments, travel measures, health system capacity, vaccines, misinformation) would find for [DISEASE] in [REGION] as of [DATE]. Note definitions and reporting lags for every figure. This is situational awareness, not medical advice."
+105. **Pandemic and public health roll-up:** "Summarize what the pandemic prompts (outbreak brief, official alerts, event-based signals, case reconciliation, wastewater and sentinel data, variants, zoonotic signals, risk assessments, travel measures, health system capacity, vaccines, misinformation) would find for [DISEASE] in [REGION] as of [DATE]. Note definitions and reporting lags for every figure. This is situational awareness, not medical advice. Identify unexpected changes in trend, spread, or official assessment, after ruling out reporting artifacts (S5, S8)."
     - *Expected findings:* A status paragraph with the trend direction, a reconciled table of figures from WHO, national agencies, and trackers, the official risk level and its basis, current travel or policy measures, the main false claims in circulation, and indicators to watch.
 
-106. **Cyber roll-up:** "Summarize what the cyber prompts (daily brief, major incidents, ransomware, breach disclosures, supply chain, ICS advisories, CVE triage, exploitation in the wild, threat actor profiles, attribution, outages, policy) would find for [SECTOR] and [ACTOR/CAMPAIGN] over [PERIOD]. Mark each item as victim-confirmed, authority-confirmed, vendor-reported, or attacker-claimed. Do not include exploit details."
+106. **Cyber roll-up:** "Summarize what the cyber prompts (daily brief, major incidents, ransomware, breach disclosures, supply chain, ICS advisories, CVE triage, exploitation in the wild, threat actor profiles, attribution, outages, policy) would find for [SECTOR] and [ACTOR/CAMPAIGN] over [PERIOD]. Mark each item as victim-confirmed, authority-confirmed, vendor-reported, or attacker-claimed. Do not include exploit details. Separate surprise incidents and outages from known, ongoing activity, and note any earlier public warnings (S9, S22)."
     - *Expected findings:* A top incidents table with confirmation status, newly exploited vulnerabilities and patch status, threat actor notes with attribution confidence and disagreements, outage or disruption causes with evidence strength, and new regulatory requirements.
 
-107. **Cross-domain cascade analysis:** "Using the findings for [EVENT] in [REGION], identify plausible cascading effects between domains, such as weather affecting power and communications, pandemic effects on supply chains and staffing, cyber incidents during disasters, or space weather affecting navigation. For each link, cite evidence that it is happening, label purely hypothetical links as such, and list the [ASSETS] most exposed."
+107. **Cross-domain cascade analysis:** "Using the findings for [EVENT] in [REGION], identify plausible cascading effects between domains, such as weather affecting power and communications, pandemic effects on supply chains and staffing, cyber incidents during disasters, or space weather affecting navigation. For each link, cite evidence that it is happening, label purely hypothetical links as such, and list the [ASSETS] most exposed. Show which cascade links start from a surprise, and which second order effects would themselves be unexpected (S21)."
     - *Expected findings:* A cascade diagram or table (trigger, mechanism, affected system, evidence level), with a clear split between documented effects and plausible but unverified ones, plus the assets and services most at risk.
 
-108. **Indicators and warnings dashboard:** "Build an indicators dashboard for [WATCHLIST] across the five domains. For each indicator, list the data source, current reading, the [THRESHOLDS] that would trigger escalation, last update time, and how often the source updates. Flag any indicator with stale or unreliable data."
+108. **Indicators and warnings dashboard:** "Build an indicators dashboard for [WATCHLIST] across the five domains. For each indicator, list the data source, current reading, the [THRESHOLDS] that would trigger escalation, last update time, and how often the source updates. Flag any indicator with stale or unreliable data. Add a surprise watch of high-impact, low-expectation outcomes with their indicators (S24)."
     - *Expected findings:* A table of 15-30 indicators grouped by domain with status (normal, elevated, critical, no data), update cadence, and the single most important change since the last check.
 
-109. **Confidence and gaps audit:** "Review these outputs [OUTPUTS] produced for [DECISION]. For every key claim, list the source, whether it is primary or secondary, whether sources are independent, the confidence level, and what would change the assessment. Then list the most important unknowns and the open-source collection that would reduce them."
+109. **Confidence and gaps audit:** "Review these outputs [OUTPUTS] produced for [DECISION]. For every key claim, list the source, whether it is primary or secondary, whether sources are independent, the confidence level, and what would change the assessment. Then list the most important unknowns and the open-source collection that would reduce them. Also list the assumptions that, if wrong, would produce the largest surprise (S25)."
     - *Expected findings:* A claim-by-claim confidence table, a count of independent sources behind each major judgment, a ranked list of unanswered questions, and a short collection plan.
 
-110. **Executive roll-up (BLUF):** "Write a one-page executive brief for [AUDIENCE] covering [PERIOD], based on the world, weather, space, pandemic, and cyber findings, to support [DECISION]. Start with the bottom line up front in two sentences, then give the five most important developments, risks and opportunities, confidence levels, key uncertainties, and the next three things to watch. Use plain language and cite sources with dates."
+110. **Executive roll-up (BLUF):** "Write a one-page executive brief for [AUDIENCE] covering [PERIOD], based on the world, weather, space, pandemic, and cyber findings, to support [DECISION]. Start with the bottom line up front in two sentences, then give the five most important developments, risks and opportunities, confidence levels, key uncertainties, and the next three things to watch. Use plain language and cite sources with dates. Include a 'what surprised us' line with the expectation that failed and why it matters for the decision."
     - *Expected findings:* A single page with a BLUF, five ranked developments, a risk list with likelihood and impact language, confidence ratings, and watch items with dates, with every claim traceable to a source.
 
 ---
@@ -741,6 +750,8 @@ These ten prompts condense the 100 templates above into summaries. Each one asks
 
 These ten prompts condense the 50 technology and capability templates above into summaries, using only the most important bracketed values. "Expected findings" describes the *shape* of a good answer, not real data; actual results depend on the date, the sources the AI can reach, and your values. Reuse the footer from the start of this section.
 
+**Surprise coverage (2.2.0).** Each roll-up below also looks for news, events, results, and technology that departed from expectations, using the definition and S1-S4 scale in Section 7A. Expected findings add the prior expectation, the outcome, and the rating, or state that nothing met the bar.
+
 | Roll-up | Condenses | Key values to fill in |
 |---|---|---|
 | 51 Master brief | Prompts 1-50 | `[TECHNOLOGY AREA]`, `[ENTITIES]`, `[PERIOD]` |
@@ -754,34 +765,34 @@ These ten prompts condense the 50 technology and capability templates above into
 | 59 Dependency map | Prompts 5, 8, 27, 33 | `[COMPONENT]`, `[COUNTRY]`, `[COMPANY]` |
 | 60 Executive tech watch | Prompts 1-50 | `[AUDIENCE]`, `[PERIOD]`, `[DECISION]` |
 
-51. **Master technology and capability brief:** "Act as an OSINT analyst. For [TECHNOLOGY AREA], compare [ENTITIES] (countries, companies, institutions) over [PERIOD] by running the equivalent of the country, company, public-figure, and emerging-technology prompt groups. Report the most important developments, who leads and who is catching up, and what is announced versus demonstrated versus deployed. Cite sources with dates and give confidence levels."
+51. **Master technology and capability brief:** "Act as an OSINT analyst. For [TECHNOLOGY AREA], compare [ENTITIES] (countries, companies, institutions) over [PERIOD] by running the equivalent of the country, company, public-figure, and emerging-technology prompt groups. Report the most important developments, who leads and who is catching up, and what is announced versus demonstrated versus deployed. Cite sources with dates and give confidence levels. Mark unexpected releases, breakthroughs, newcomers, and reversals, and state what had been expected (S16-S19)."
     - *Expected findings:* A ranked list of developments, a leader/challenger table with evidence for each rating, a short list of announced-but-unproven claims, and the top gaps in public information.
 
-52. **Country posture roll-up:** "Summarize what the country-level prompts (national strategy, budgets, research output, patents, export controls, modernization, procurement, infrastructure, partnerships, talent, standards, tests, cyber indicators) would find for [COUNTRIES] in [TECHNOLOGY AREA] over [PERIOD]. Use official documents first and separate stated goals from observed activity."
+52. **Country posture roll-up:** "Summarize what the country-level prompts (national strategy, budgets, research output, patents, export controls, modernization, procurement, infrastructure, partnerships, talent, standards, tests, cyber indicators) would find for [COUNTRIES] in [TECHNOLOGY AREA] over [PERIOD]. Use official documents first and separate stated goals from observed activity. Flag national developments that departed from stated strategy, budgets, or analyst expectations (S1, S3)."
     - *Expected findings:* A side-by-side country table (strategy, spending, output, capacity, partnerships), notable tests or procurements with dates, regulatory moves, and a note on which figures are official versus estimated.
 
-53. **Company roll-up:** "Summarize what the company prompts (profile, announcements, filings, earnings calls, patents, publications, hiring, open-source activity, funding, M&A, suppliers, contracts, competitors, roadmap, security history) would find for [COMPANY] in [TECHNOLOGY] over [PERIOD]. Mark each item as company-stated, regulator-filed, independently verified, or rumored."
+53. **Company roll-up:** "Summarize what the company prompts (profile, announcements, filings, earnings calls, patents, publications, hiring, open-source activity, funding, M&A, suppliers, contracts, competitors, roadmap, security history) would find for [COMPANY] in [TECHNOLOGY] over [PERIOD]. Mark each item as company-stated, regulator-filed, independently verified, or rumored. Highlight surprises against company guidance, roadmap, or consensus, including shocks and reversals (S10, S12, S19)."
     - *Expected findings:* A one-page company dossier: what it builds, who funds and buys from it, recent milestones, signals of direction (patents, hiring, code), risks, and competitor context.
 
-54. **Public figures and institutions roll-up:** "Summarize the public professional record of [RESEARCHER/EXECUTIVE/LAB] in [FIELD] as the public-figure prompts would find it: publications, talks, grants, collaborations, public statements, hearings, and standards involvement. Use only on-the-record professional sources and do not research private life."
+54. **Public figures and institutions roll-up:** "Summarize the public professional record of [RESEARCHER/EXECUTIVE/LAB] in [FIELD] as the public-figure prompts would find it: publications, talks, grants, collaborations, public statements, hearings, and standards involvement. Use only on-the-record professional sources and do not research private life. Note unexpected position changes, moves, or results, citing only the on-the-record professional sources (S3, S6)."
     - *Expected findings:* A timeline of publications and statements, main technical themes, key collaborators and funders, and where public positions have changed.
 
-55. **Emerging technology roll-up:** "Summarize what the emerging-technology prompts (state of the art, hype versus reality, technology readiness, weak signals, dual-use debates, benchmarks, diffusion) would find for [TECHNOLOGY] in [FIELD]. Do not provide technical instructions that would enable harm."
+55. **Emerging technology roll-up:** "Summarize what the emerging-technology prompts (state of the art, hype versus reality, technology readiness, weak signals, dual-use debates, benchmarks, diffusion) would find for [TECHNOLOGY] in [FIELD]. Do not provide technical instructions that would enable harm. Identify breakthroughs, failures, and unexpected behavior, and verify before rating their significance (S17-S20)."
     - *Expected findings:* A state-of-the-art summary, leading organizations, an estimated readiness level with supporting evidence, realistic timelines per credible experts, benchmark caveats, and adoption trends.
 
-56. **Competitive comparison:** "Create a comparison of [ENTITIES A/B/C] across [CRITERIA] (for example R&D spending, patents, publications, manufacturing capacity, talent, deployment). For each cell give the figure, year, and source, and mark estimates. Then say who is ahead on which criterion and how confident you are."
+56. **Competitive comparison:** "Create a comparison of [ENTITIES A/B/C] across [CRITERIA] (for example R&D spending, patents, publications, manufacturing capacity, talent, deployment). For each cell give the figure, year, and source, and mark estimates. Then say who is ahead on which criterion and how confident you are. Note where a ranking differs from common expectation and which newcomers would change it (S18)."
     - *Expected findings:* A comparison table with a source and year in every cell, a short interpretation per criterion, and a list of cells where data was missing or not comparable.
 
-57. **Claims versus evidence audit:** "List the main public claims about [TECHNOLOGY] made by [ENTITIES]. For each, show the supporting evidence, independent validation, known limitations, and whether it is marketing, a research result, or a deployed capability. Rate each claim Supported, Partly supported, Unsupported, or Unverifiable."
+57. **Claims versus evidence audit:** "List the main public claims about [TECHNOLOGY] made by [ENTITIES]. For each, show the supporting evidence, independent validation, known limitations, and whether it is marketing, a research result, or a deployed capability. Rate each claim Supported, Partly supported, Unsupported, or Unverifiable. Test surprising claims first and hold them to a higher evidence standard (S2, S17)."
     - *Expected findings:* A claims table with ratings and reasoning, a count of claims backed only by the claimant, and the tests or data that would settle the open claims.
 
-58. **Weak-signal dashboard:** "Build a dashboard of early indicators for breakthroughs or shifts in [FIELD] using [SIGNAL SOURCES] (preprints, patents, open-source activity, hiring, funding, procurement). For each signal, give the source, current reading, why it matters, its reliability, and the date. Warn about signals that are easy to misread."
+58. **Weak-signal dashboard:** "Build a dashboard of early indicators for breakthroughs or shifts in [FIELD] using [SIGNAL SOURCES] (preprints, patents, open-source activity, hiring, funding, procurement). For each signal, give the source, current reading, why it matters, its reliability, and the date. Warn about signals that are easy to misread. Show which signals broke from their baseline and which past surprises they did or did not foreshadow (S5, S22)."
     - *Expected findings:* A table of 10-20 signals with direction (rising, flat, falling), reliability ratings, the three most meaningful changes since the last check, and caveats.
 
-59. **Dependency and supply chain map:** "Map the publicly known dependencies for [COMPONENT] linking [COUNTRY] and [COMPANY]: suppliers, manufacturing locations, key materials or tools, export controls, and alternatives. Note which links are documented and which are inferred."
+59. **Dependency and supply chain map:** "Map the publicly known dependencies for [COMPONENT] linking [COUNTRY] and [COMPANY]: suppliers, manufacturing locations, key materials or tools, export controls, and alternatives. Note which links are documented and which are inferred. Identify hidden or single-point dependencies that could produce a sudden disruption (S21, S24)."
     - *Expected findings:* A dependency table or graph with evidence level per link, chokepoints, regulatory constraints with dates, and the sources behind each.
 
-60. **Executive technology watch:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]: bottom line in two sentences, the five most important capability developments, who is ahead, key uncertainties, confidence levels, and the next three things to watch. Use plain language and cite sources with dates."
+60. **Executive technology watch:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]: bottom line in two sentences, the five most important capability developments, who is ahead, key uncertainties, confidence levels, and the next three things to watch. Use plain language and cite sources with dates. Include the biggest surprise of the period and one plausible surprise to prepare for."
     - *Expected findings:* A single page with a BLUF, five ranked developments, a short risks and opportunities list, confidence ratings, and dated watch items.
 
 ---
@@ -873,6 +884,8 @@ Key cautions: **engagement is not truth** (likes, shares, and views measure atte
 
 These ten prompts condense the 50 social media templates above into summaries, using only the most important bracketed values. "Expected findings" describes the *shape* of a good answer, not real data. Remember the cautions at the top of this section: engagement is not truth, trending lists can be manipulated, and a sample of posts is not public opinion.
 
+**Surprise coverage (2.2.0).** Each roll-up below also looks for news, events, results, and technology that departed from expectations, using the definition and S1-S4 scale in Section 7A. Expected findings add the prior expectation, the outcome, and the rating, or state that nothing met the bar.
+
 | Roll-up | Condenses | Key values to fill in |
 |---|---|---|
 | 51 Master brief | Prompts 1-50 | `[TOPIC]`, `[PLATFORMS]`, `[PERIOD]` |
@@ -886,34 +899,34 @@ These ten prompts condense the 50 social media templates above into summaries, u
 | 59 Social versus official reality gap | Prompts 11, 20, 22 | `[EVENT]`, `[OFFICIAL SOURCES]` |
 | 60 Executive social briefing | Prompts 1-50 | `[AUDIENCE]`, `[PERIOD]`, `[DECISION]` |
 
-51. **Master social media news brief:** "For [TOPIC] across [PLATFORMS] over [PERIOD], run the equivalent of the trending, fact-checking, source analysis, verification, narrative, and monitoring prompt groups. Report what people are discussing most, which claims are circulating, which are true or false, who is amplifying them, and what to watch next. State your sample, how it was gathered, and its biases."
+51. **Master social media news brief:** "For [TOPIC] across [PLATFORMS] over [PERIOD], run the equivalent of the trending, fact-checking, source analysis, verification, narrative, and monitoring prompt groups. Report what people are discussing most, which claims are circulating, which are true or false, who is amplifying them, and what to watch next. State your sample, how it was gathered, and its biases. Separate surprising stories from merely popular ones, and verify each against a dated prior expectation (S1-S3)."
     - *Expected findings:* A ranked list of stories and claims with verdicts, an account-type breakdown of amplifiers, the main narratives, flagged media items, and a clear statement of sampling limits.
 
-52. **Trending stories roll-up:** "Summarize what the trending-story prompts (top stories, cross-platform comparison, rising versus established, origin trace, geography of attention, hashtags, who is talking, overlooked stories) would find for [PLATFORMS] in [REGION] over [PERIOD]. Say how you measured discussion volume or engagement."
+52. **Trending stories roll-up:** "Summarize what the trending-story prompts (top stories, cross-platform comparison, rising versus established, origin trace, geography of attention, hashtags, who is talking, overlooked stories) would find for [PLATFORMS] in [REGION] over [PERIOD]. Say how you measured discussion volume or engagement. List unexpected spikes and check whether they reflect real news, recycled content, or coordination (S2, S5)."
     - *Expected findings:* A top-10 story list with a one-line summary and engagement basis, differences between platforms, rising versus sustained topics, and a list of stories with high attention but weak reliable coverage, and the reverse.
 
-53. **Claims and fact-check roll-up:** "Extract the major claims about [TOPIC] from [CLAIMS/POSTS] and report what the fact-checking prompts would find: the earliest appearance, primary source, supporting and contradicting evidence, existing fact-checks, and a rating (Supported, Partly supported, Unsupported, Contradicted, Unverifiable) with confidence."
+53. **Claims and fact-check roll-up:** "Extract the major claims about [TOPIC] from [CLAIMS/POSTS] and report what the fact-checking prompts would find: the earliest appearance, primary source, supporting and contradicting evidence, existing fact-checks, and a rating (Supported, Partly supported, Unsupported, Contradicted, Unverifiable) with confidence. Check the most surprising claims first, including for satire, spoofed accounts, and AI generation (S2)."
     - *Expected findings:* A claim table with origin, evidence, rating, and links to primary sources and published fact-checks, plus claims that could not be verified and why.
 
-54. **Source and network roll-up:** "For [TOPIC], summarize what the source, account, and network prompts would find about [ACCOUNT SET]: types of accounts, credibility of linked sites, coordination indicators, state-affiliation labels, and how claims moved between communities. Use indicators, not accusations, and do not label individuals as bots."
+54. **Source and network roll-up:** "For [TOPIC], summarize what the source, account, and network prompts would find about [ACCOUNT SET]: types of accounts, credibility of linked sites, coordination indicators, state-affiliation labels, and how claims moved between communities. Use indicators, not accusations, and do not label individuals as bots. Note unusual or previously quiet sources that amplified surprising stories, without assuming intent."
     - *Expected findings:* A breakdown of amplifier categories, notes on coordination indicators with innocent alternative explanations, domain reputation notes, and a community map.
 
-55. **Media verification roll-up:** "Summarize the verification status of [MEDIA ITEMS] related to [EVENT]: earliest upload, geolocation clues, chronolocation clues, signs of manipulation or AI generation, and corroborating footage. Treat detection tools as weak evidence and say what remains unverified."
+55. **Media verification roll-up:** "Summarize the verification status of [MEDIA ITEMS] related to [EVENT]: earliest upload, geolocation clues, chronolocation clues, signs of manipulation or AI generation, and corroborating footage. Treat detection tools as weak evidence and say what remains unverified. Treat dramatic or unexpected media with extra scrutiny and state clearly what is still unverified (S2)."
     - *Expected findings:* A per-item verdict (verified, miscaptioned, old content, unverified, manipulated) with the specific clues behind it and the next verification steps.
 
-56. **Narrative and sentiment roll-up:** "Summarize the main narratives about [TOPIC] in [LANGUAGES], including framing, emotional tone, communities pushing each narrative, recurring false themes with rebuttals, public questions, and any real-world effects observed. Explain the limits of sentiment estimates."
+56. **Narrative and sentiment roll-up:** "Summarize the main narratives about [TOPIC] in [LANGUAGES], including framing, emotional tone, communities pushing each narrative, recurring false themes with rebuttals, public questions, and any real-world effects observed. Explain the limits of sentiment estimates. Track reactions of surprise or disbelief and the explanations that filled the information gap (S23)."
     - *Expected findings:* A narrative inventory with core claims and promoters, a myths-versus-facts list, the most common public questions, and a caution on sampling and sarcasm.
 
-57. **Monitoring status roll-up:** "Report the status of the monitoring plan for [TOPIC] using [KEYWORDS] and [THRESHOLDS]: what triggered alerts, what was verified, what is still unverified, query changes needed to cut noise, and the next reporting date."
+57. **Monitoring status roll-up:** "Report the status of the monitoring plan for [TOPIC] using [KEYWORDS] and [THRESHOLDS]: what triggered alerts, what was verified, what is still unverified, query changes needed to cut noise, and the next reporting date. Report alerts that fell outside the monitored keywords or expectations, and adjust the watchlist (S24)."
     - *Expected findings:* An alert log with verification status, a refined keyword list with exclusions, noise sources, and a short list of actions for the next cycle.
 
-58. **Claim lifecycle report:** "Trace [CLAIM] from first appearance to now: origin, early amplifiers, mainstream pickup, official responses, fact-checks, corrections, and current persistence. Show a timeline with sources and say whether the correction reached the same audience as the claim."
+58. **Claim lifecycle report:** "Trace [CLAIM] from first appearance to now: origin, early amplifiers, mainstream pickup, official responses, fact-checks, corrections, and current persistence. Show a timeline with sources and say whether the correction reached the same audience as the claim. State whether the claim was surprising when it appeared and how that affected its spread (S23)."
     - *Expected findings:* A dated timeline, a diagram of how the claim spread, the point where it crossed into mainstream coverage, and evidence on whether corrections caught up.
 
-59. **Social versus official reality gap:** "For [EVENT], compare what social media claims with what [OFFICIAL SOURCES] and reliable reporting say. List the points that match, the points that conflict, and the claims that go beyond available evidence. Do not assume official statements are complete or social posts are false."
+59. **Social versus official reality gap:** "For [EVENT], compare what social media claims with what [OFFICIAL SOURCES] and reliable reporting say. List the points that match, the points that conflict, and the claims that go beyond available evidence. Do not assume official statements are complete or social posts are false. Show where the outcome surprised official sources as well as the public, and how statements changed (S4, S22)."
     - *Expected findings:* A match/conflict table, a list of claims awaiting confirmation, and notes on where official information is delayed or limited.
 
-60. **Executive social media briefing:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]: bottom line first, the five most consequential stories or claims, their verification status, risks from false or misleading content, confidence levels, and what to watch next. Use neutral language and cite sources with dates."
+60. **Executive social media briefing:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]: bottom line first, the five most consequential stories or claims, their verification status, risks from false or misleading content, confidence levels, and what to watch next. Use neutral language and cite sources with dates. Include the most consequential surprise, its verification status, and likely next developments."
     - *Expected findings:* A single page with a BLUF, five ranked items with verdicts, a short risk list, confidence ratings, and watch items with dates.
 
 ---
@@ -922,9 +935,11 @@ These ten prompts condense the 50 social media templates above into summaries, u
 
 These ten prompts combine events (Section 4), technology and capability developments (Section 5), and social media news and claims (Section 6) into cross-cutting summaries, using only the most important bracketed values. "Expected findings" describes the *shape* of a good answer, not real data. Reuse the footers from Sections 4 to 6, and keep the same standard: every claim cited, every judgment with a confidence level.
 
+**Surprise coverage (2.2.0).** Each roll-up below also looks for news, events, results, and technology that departed from expectations, using the definition and S1-S4 scale in Section 7A. Expected findings add the prior expectation, the outcome, and the rating, or state that nothing met the bar.
+
 | # | Roll-up | Combines | Key values to fill in |
 |---|---|---|---|
-| 1 | Grand master brief | Sections 4, 5, 6 | `[REGION]`, `[TOPIC]`, `[PERIOD]` |
+| 1 | Grand master brief | Sections 4, 5, 6, 7A | `[REGION]`, `[TOPIC]`, `[PERIOD]` |
 | 2 | Event versus narrative gap | 4 and 6 | `[EVENT]`, `[PLATFORMS]` |
 | 3 | Capability claims reality check | 5 and 6 | `[TECHNOLOGY]`, `[ENTITIES]` |
 | 4 | Event impact on technology and supply chains | 4 and 5 | `[EVENT]`, `[REGION]`, `[COMPONENT]` |
@@ -935,35 +950,96 @@ These ten prompts combine events (Section 4), technology and capability developm
 | 9 | Unified indicators, warnings, and confidence audit | 4, 5, 6 | `[WATCHLIST]`, `[THRESHOLDS]` |
 | 10 | Executive combined brief | 4, 5, 6 | `[AUDIENCE]`, `[PERIOD]`, `[DECISION]` |
 
-1. **Grand master brief:** "Act as an OSINT analyst. For [REGION] and [TOPIC] over [PERIOD], combine (a) what is happening in the world, weather, space, pandemic, and cyber domains, (b) the technology and capability developments that matter, and (c) what is being said and claimed on social media. Give the most important developments, how well each is verified, and how events, capabilities, and narratives affect one another. Cite sources with dates and give confidence levels."
+1. **Grand master brief:** "Act as an OSINT analyst. For [REGION] and [TOPIC] over [PERIOD], combine (a) what is happening in the world, weather, space, pandemic, and cyber domains, (b) the technology and capability developments that matter, and (c) what is being said and claimed on social media. Give the most important developments, how well each is verified, and how events, capabilities, and narratives affect one another. Cite sources with dates and give confidence levels. Add a surprises section covering unexpected events, results, and technology, each rated S1-S4."
    - *Expected findings:* A ranked list of developments tagged by domain, a verification status for each, a short section on cross-links (for example an event driving a narrative), and a list of the biggest information gaps.
 
-2. **Event versus narrative gap analysis:** "For [EVENT], compare the verified facts from official and reliable sources with the narratives circulating on [PLATFORMS]. Show which claims match the facts, which contradict them, which are unverifiable, and how quickly each spread. Identify what is driving the gap (delay, confusion, rumor, deliberate manipulation) and say how sure you are."
+2. **Event versus narrative gap analysis:** "For [EVENT], compare the verified facts from official and reliable sources with the narratives circulating on [PLATFORMS]. Show which claims match the facts, which contradict them, which are unverifiable, and how quickly each spread. Identify what is driving the gap (delay, confusion, rumor, deliberate manipulation) and say how sure you are. Show how the surprise element affected rumor spread and the delay in correction (S2, S23)."
    - *Expected findings:* A match/conflict table, a timeline of facts versus narrative spread, an assessment of likely drivers of the gap, and recommended verification steps.
 
-3. **Capability claims reality check:** "Take the public claims about [TECHNOLOGY] made by or about [ENTITIES] in news and on social media. For each, compare with filings, publications, benchmarks, independent tests, and official statements. Rate the claim, say where the exaggeration or confusion started, and note what evidence would settle it."
+3. **Capability claims reality check:** "Take the public claims about [TECHNOLOGY] made by or about [ENTITIES] in news and on social media. For each, compare with filings, publications, benchmarks, independent tests, and official statements. Rate the claim, say where the exaggeration or confusion started, and note what evidence would settle it. Include surprise announcements and breakthrough claims, and compare them with earlier public signals (S16-S18)."
    - *Expected findings:* A claims table with ratings, sources that originated or amplified exaggerated claims, and a short list of tests or data that would resolve disputes.
 
-4. **Event impact on technology and supply chains:** "Assess how [EVENT] in [REGION] (disaster, conflict, outbreak, cyber incident, policy change) is affecting [COMPONENT] and the companies and countries that depend on it. Use event reporting, company filings, trade data, and official notices. Separate documented effects from plausible but unconfirmed ones."
+4. **Event impact on technology and supply chains:** "Assess how [EVENT] in [REGION] (disaster, conflict, outbreak, cyber incident, policy change) is affecting [COMPONENT] and the companies and countries that depend on it. Use event reporting, company filings, trade data, and official notices. Separate documented effects from plausible but unconfirmed ones. State which impacts were anticipated in published risk assessments and which were not (S21, S22)."
    - *Expected findings:* An impact table (entity, effect, evidence, date), a dependency map, a list of documented effects versus speculation, and indicators that would show worsening or recovery.
 
-5. **Cyber, technology, and disinformation convergence:** "For [CAMPAIGN/INCIDENT] affecting [SECTOR], combine the public cyber reporting, the technology and vendors involved, and the online narratives about it (including attacker claims and rumors). Mark each statement as victim-confirmed, authority-confirmed, vendor-reported, or attacker-claimed, and note any influence or hack-and-leak element. Do not include exploit details."
+5. **Cyber, technology, and disinformation convergence:** "For [CAMPAIGN/INCIDENT] affecting [SECTOR], combine the public cyber reporting, the technology and vendors involved, and the online narratives about it (including attacker claims and rumors). Mark each statement as victim-confirmed, authority-confirmed, vendor-reported, or attacker-claimed, and note any influence or hack-and-leak element. Do not include exploit details. Separate unexpected disruption from known activity, and treat surprising attacker claims as unverified (S2, S9)."
    - *Expected findings:* A confirmation-status table, a timeline of disclosure versus narrative spread, notes on attribution confidence, and a list of claims that should not be repeated until confirmed.
 
-6. **Health, technology, and misinformation:** "For [DISEASE] and [INTERVENTION] (vaccine, treatment, test, or tool), summarize the outbreak status, the public state of the technology (approvals, trials, supply, performance), and the main misleading claims circulating online with the evidence for each. This is situational awareness, not medical advice."
+6. **Health, technology, and misinformation:** "For [DISEASE] and [INTERVENTION] (vaccine, treatment, test, or tool), summarize the outbreak status, the public state of the technology (approvals, trials, supply, performance), and the main misleading claims circulating online with the evidence for each. This is situational awareness, not medical advice. Highlight unexpected trial results, approvals, or outbreak turns, with their review status (S8, S13, S14)."
    - *Expected findings:* A status summary with data dates, a table of intervention evidence and regulatory status, a myths-versus-facts list with sources, and indicators to watch.
 
-7. **Space events, capabilities, and online narratives:** "For [PROGRAM/ACTOR] and [MISSION], combine the verified launch and mission status, the public capability picture (program goals, budgets, partners, track record), and the claims and rumors spreading on social media. Separate operator statements from independent tracking and analyst assessments."
+7. **Space events, capabilities, and online narratives:** "For [PROGRAM/ACTOR] and [MISSION], combine the verified launch and mission status, the public capability picture (program goals, budgets, partners, track record), and the claims and rumors spreading on social media. Separate operator statements from independent tracking and analyst assessments. Compare outcomes with the published schedule and expectations, and flag anomalies and sudden announcements (S1, S16)."
    - *Expected findings:* A mission status table, a capability summary with evidence quality, and a list of viral claims with ratings.
 
-8. **Country or organization dossier:** "Build a dossier on [COUNTRY/ORGANIZATION] for [PERIOD] covering: recent events affecting it (Section 4), its technology and capability developments (Section 5), and how it is portrayed and discussed online, including state-linked or coordinated messaging (Section 6). Use public professional and official sources only, and do not research private individuals."
+8. **Country or organization dossier:** "Build a dossier on [COUNTRY/ORGANIZATION] for [PERIOD] covering: recent events affecting it (Section 4), its technology and capability developments (Section 5), and how it is portrayed and discussed online, including state-linked or coordinated messaging (Section 6). Use public professional and official sources only, and do not research private individuals. Add a surprise history: what departed from expectations, and which assessments proved wrong (S25)."
    - *Expected findings:* A structured dossier with a timeline, a capability table with evidence levels, an online narrative map, and a list of unknowns.
 
-9. **Unified indicators, warnings, and confidence audit:** "Create one watchlist for [WATCHLIST] across events, capability developments, and social signals, with the data source, current reading, [THRESHOLDS] for escalation, update frequency, and reliability for each indicator. Then audit the confidence of the key judgments: independent source counts, conflicts, and what would change the assessment."
+9. **Unified indicators, warnings, and confidence audit:** "Create one watchlist for [WATCHLIST] across events, capability developments, and social signals, with the data source, current reading, [THRESHOLDS] for escalation, update frequency, and reliability for each indicator. Then audit the confidence of the key judgments: independent source counts, conflicts, and what would change the assessment. Include low-expectation, high-impact outcomes and the assumptions behind treating them as unlikely (S24, S25)."
    - *Expected findings:* A single indicator table grouped by domain with status levels, a confidence table for major judgments, and a ranked list of open questions with a collection plan.
 
-10. **Executive combined brief:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]. Start with the bottom line in two sentences. Then give the five most important developments across events, capabilities, and online narratives, how they connect, confidence levels, key uncertainties, and the next three things to watch. Use plain language and cite sources with dates."
+10. **Executive combined brief:** "Write a one-page brief for [AUDIENCE] covering [PERIOD] to support [DECISION]. Start with the bottom line in two sentences. Then give the five most important developments across events, capabilities, and online narratives, how they connect, confidence levels, key uncertainties, and the next three things to watch. Use plain language and cite sources with dates. Include what surprised us, what it changes, and one plausible surprise to watch for."
    - *Expected findings:* A single page with a BLUF, five ranked developments linked across domains, confidence ratings, and dated watch items, with every claim traceable to a source.
+
+---
+
+## 7A. 25 AI Prompt Templates: Surprise News, Events, Results, and Technology
+
+> **Before you run these prompts:** read Section 10, especially 10.2 item 13. A model may doubt, miss, or wrongly explain something that happened after its training date.
+
+**What counts as a surprise.** A surprise is a gap between a *documented prior expectation* and what was later observed. Show both sides: what was expected (forecast, poll, odds, consensus estimate, schedule, official statement, roadmap), by whom, and when; then what happened. Without a dated prior expectation, call it "notable", not "surprising".
+
+**Surprise scale**
+
+| Level | Name | Meaning |
+|---|---|---|
+| S1 | Mild | Inside the plausible range, but not the leading expectation |
+| S2 | Significant | Outside the stated range of mainstream forecasts |
+| S3 | Major | Contradicted a strong consensus or official expectation |
+| S4 | Unanticipated | No relevant forecast or public discussion found (say where you looked) |
+
+> *Footer (reuse): Give the prior expectation with its source and date, then the outcome with its source and date. Rate S1-S4 and explain. Label each item confirmed, reported, claimed, or unverified. Do not use hindsight to call something predictable unless the warning was published beforehand. A surprising story needs more verification, not less.*
+
+### 7A.1 Detecting and Verifying Surprises (Prompts S1-S5)
+
+- **S1. Surprise scan:** "Find the developments in [REGION/TOPIC] over [PERIOD] that departed most from prior expectations. For each, give the expectation, the outcome, both sources with dates, and a surprise rating. Rank the top [N]."
+- **S2. Too surprising to be true:** "Check this claim: '[CLAIM]'. Look for the earliest appearance, the primary source, independent confirmation, denials, recycled media, spoofed accounts, satire, and AI generation. Verdict: confirmed, false, or unresolved, with confidence."
+- **S3. Expectation baseline:** "Before judging [OUTCOME], reconstruct what was expected as of [DATE]: forecasts, polls, market pricing, expert views, and official guidance. Include dissenting views and use only material published before the outcome."
+- **S4. First-hours brief:** "For breaking event [EVENT], list what is confirmed, what is claimed, what is unknown, and what is likely to be revised. Name the official channels to watch and the time of the next expected update."
+- **S5. Anomaly check:** "Here is a baseline and new data for [INDICATOR]: [DATA]. Is the change unusual? Consider seasonality, reporting changes, data errors, and small samples before treating it as a real signal."
+
+### 7A.2 Surprise News and Events (Prompts S6-S10)
+
+- **S6. Political or diplomatic shock:** "Summarize the unexpected [RESIGNATION/APPOINTMENT/AGREEMENT/POLICY CHANGE] in [COUNTRY]: what changed, prior official statements, who is affected, competing explanations with evidence, and the next decision points."
+- **S7. Sudden conflict or security event:** "For [EVENT] in [LOCATION], build a timeline, separate verified facts from belligerent claims, check for published warnings, and list observable signs of escalation or calm."
+- **S8. Sudden natural, space, or health event:** "Summarize [EVENT]: official measurements, how they compare with the latest forecast or baseline, revisions so far, current official guidance, and what remains uncertain."
+- **S9. Sudden outage or cyber disruption:** "Analyze the unexpected disruption to [SERVICE/SECTOR]: independent measurements, operator statements, possible causes with evidence strength, and attacker claims marked as claims. Do not include exploit details."
+- **S10. Corporate shock:** "Explain the unexpected [BANKRUPTCY/RECALL/LAYOFF/LEADERSHIP CHANGE/ACQUISITION] at [COMPANY]: filings, company statements, earlier public warning signs with dates, and affected customers or suppliers."
+
+### 7A.3 Surprise Results (Prompts S11-S15)
+
+- **S11. Election or vote upset:** "Compare the official or provisional result of [ELECTION/VOTE] with polls and forecasts. Give margins, count status, polling error, turnout, legal challenges, and explanations supported by evidence. Do not suggest fraud or irregularity without official or well-sourced findings."
+- **S12. Earnings or economic data surprise:** "Compare [RELEASE] with the consensus estimate published beforehand, the previous value, and revisions. Summarize the stated drivers and market reaction without giving investment advice or assuming causation."
+- **S13. Scientific or trial result:** "For the unexpected finding in [STUDY/TRIAL], give the original hypothesis, preregistered endpoints, effect size, sample, peer-review status, conflicts of interest, expert criticism, and replication status."
+- **S14. Court, regulatory, or agency decision:** "Explain how [DECISION] differs from what was expected, citing the official text. Cover reasoning, dissents, effective date, appeal routes, and who is affected."
+- **S15. Sporting or competition upset:** "Compare the result of [CONTEST] with rankings, seeding, or published odds. Note injuries, rule or format changes, official reviews, and how large the upset is historically, with sources. Do not give betting advice."
+
+### 7A.4 Surprise Technology (Prompts S16-S20)
+
+- **S16. Unexpected release:** "Assess the surprise announcement of [PRODUCT/MODEL/SYSTEM]: what is available now, what is only promised, independent tests, price and access limits, and how it differs from public roadmaps."
+- **S17. Breakthrough claim:** "Evaluate the claimed breakthrough in [FIELD]: primary source, evidence, reproducibility, independent expert reaction, bottlenecks to deployment, and which competing explanations remain."
+- **S18. Unexpected newcomer:** "Profile [ORGANIZATION], which has appeared as a serious player in [TECHNOLOGY]. Trace earlier public signals (papers, patents, hiring, funding, code) and separate what was visible then from what we see only now."
+- **S19. Sudden failure or reversal:** "Summarize the unexpected [TEST FAILURE/CANCELLATION/DELAY/WITHDRAWAL] of [PROGRAM/PRODUCT]: official cause, independent analysis, prior claims, and knock-on effects."
+- **S20. Emergent behavior or misuse:** "Summarize public reports of [SYSTEM] behaving or being used in unexpected ways. Separate reproduced findings from anecdotes, include the developer's response, and do not give instructions that would enable misuse."
+
+### 7A.5 Impact, Hindsight, and Preparedness (Prompts S21-S25)
+
+- **S21. Ripple effects:** "For surprise [EVENT], map first and second order effects on [SECTORS/REGIONS]. Label each observed, expected, or speculative, and give an indicator that would confirm it."
+- **S22. Warning review:** "Were there public warnings before [EVENT]? List them with dates, source reliability, and how much attention they got. Include contrary signals from the same period to limit hindsight bias."
+- **S23. Narrative reaction:** "Track how people and media explained [SURPRISE] in the first [HOURS/DAYS]: main narratives, rumors, conspiracy claims, corrections, and which questions remain open."
+- **S24. Surprise watch and pre-mortem:** "For [WATCHLIST], list high-impact outcomes that current expectations treat as unlikely. Imagine each has happened, give plausible paths, and name lawful public indicators to monitor. Label these as scenarios, not predictions."
+- **S25. Assumption post-mortem:** "Our assessment was [PRIOR ASSESSMENT] but [OUTCOME] happened. Identify the failed assumptions, missed or discounted evidence, biases, whether it was reasonably foreseeable, and specific changes to our process."
+
+**Expected findings (all of 7A).** A dated expectation-versus-outcome comparison, a surprise rating with reasoning, a verification status, and the open questions. "Nothing met the bar for surprise" is a valid answer.
 
 ---
 
@@ -1166,7 +1242,7 @@ INPUT: Intelligence requirement R, scope constraints S, time window T
 
 ## 10. AI Access and Capability Limitations
 
-The prompt templates in Sections 4 to 7 assume an AI model that can do more than it sometimes can. This section sets honest expectations so that a prompt that "worked in theory" does not produce a confident but unreliable answer. Read it before running any template.
+The prompt templates in Sections 4 to 7A assume an AI model that can do more than it sometimes can. This section sets honest expectations so that a prompt that "worked in theory" does not produce a confident but unreliable answer. Read it before running any template.
 
 ### 10.1 What the AI can and cannot reach
 
@@ -1196,6 +1272,7 @@ The prompt templates in Sections 4 to 7 assume an AI model that can do more than
 10. **Prompt injection.** Text inside web pages, documents, or posts can contain instructions aimed at the AI. Retrieved content must be treated as data, never as commands (see 9.5).
 11. **Bias in training and sources.** Coverage is uneven across languages, regions, and topics, and the web over-represents some voices.
 12. **Safety refusals.** A model may decline requests it judges harmful, including some legitimate defensive or journalistic ones. Rephrase around your lawful purpose, or use another method.
+13. **Surprise handling.** A model may treat a real but unexpected event as false because it conflicts with training data, or accept a false one because it sounds dramatic. After the fact, it may also make outcomes seem predictable. Search with dates, and reconstruct the prior expectation from material published before the outcome.
 
 ### 10.3 Task reliability guide
 
@@ -1515,7 +1592,7 @@ This pathway turns the playbook into a progression. Time estimates assume roughl
 - Structured analytic techniques: Analysis of Competing Hypotheses, key assumptions checks, red-teaming.
 - Data handling with spreadsheets, Python or R, and a graph or GIS tool.
 - Calibrated confidence language.
-- AI-assisted workflows, including the roll-up prompts in Sections 4.6, 5.5, 6.7, and 7, with every output checked.
+- AI-assisted workflows, including the surprise prompts in Section 7A and the roll-up prompts in Sections 4.6, 5.5, 6.7, and 7, with every output checked.
 - Writing for decision-makers (BLUF format).
 
 **Practice exercises:**
@@ -1612,9 +1689,9 @@ Keep a control block at the top of the file and update it with every release.
 ```yaml
 ---
 title: "The OSINT Field Guide"
-version: 2.1.0
+version: 2.2.0
 status: released          # draft | review | released | deprecated
-last_updated: 2026-12-14
+last_updated: 2026-12-27
 next_review_due: 2027-03-14
 last_link_check: 2026-12-14
 maintainer: "[name]"
@@ -1629,6 +1706,7 @@ Record every release, newest first. Group entries as Added, Changed, Fixed, Remo
 
 | Version | Date | Summary |
 |---|---|---|
+| 2.2.0 | 2026-12-27 | **Added** Section 7A (25 surprise prompts, S1-S25), checklist 14.6, and AI limitation 10.2 item 13. **Changed** all 40 roll-up prompts to cover surprise news, events, results, and technology. **Fixed** quotation-length wording in 13.10. Links were not re-verified; new and revised prompts are not yet tested. |
 | 2.1.0 | 2026-12-14 | **Added** 3.17, a reusable AI prompt that produces a 20-sentence summary of the websites and tools in Section 3, with a sentence plan, a self-check, and variants for each access mode. |
 | 2.0.0 | 2026-12-14 | **Added** verified link directory (3.16) with verification statuses; AI access and capability limitations (Section 10); six real case studies (Section 11); beginner-to-advanced learning pathway (Section 12); versioning and maintenance standards (Section 13) and a link-checker script. **Changed** inline links added to selected tools in Section 3; appendix renumbered from Section 10 to Section 14; document control header added. |
 | 1.0.0 | Baseline | Sections 1-10 of the prior file: introduction, concepts, tools (3.1-3.15), prompt templates (Sections 4-7 including roll-ups), wisdom, AI agent guidelines, and appendix. |
@@ -1705,7 +1783,7 @@ One person can hold several roles, but a second person should review anything th
 - [ ] Table of contents regenerated and every link works
 - [ ] Link checker run; broken links fixed or removed; 3.16 statuses and dates updated
 - [ ] New claims have sources, and sources were opened
-- [ ] No long quotations (under 15 words) and no copied text
+- [ ] No long quotations (each under 15 words) and no copied text
 - [ ] Case studies meet 13.8
 - [ ] Prompt templates tested per 13.7 where changed
 - [ ] Section numbers and cross-references still correct
@@ -1811,6 +1889,8 @@ if __name__ == "__main__":
 - **Link coverage is partial.** Only the resources listed in 3.16 were verified in the 2026-12-14 pass. Many tools in Section 3 remain unlinked until verified.
 - **Some links are "Corroborated," not "Verified."** They should be loaded and confirmed at the next review.
 - **Case studies reflect reporting as of their source dates.** Figures such as equipment loss counts change, and investigations continue.
+- **The 2.2.0 surprise prompts and revised roll-ups have not been tested** per 13.7.
+- **Surprise ratings are a judgment aid,** not a measured probability.
 - **Prompt templates are untested at scale.** Treat the "Expected findings" notes as formatting guidance, not results.
 - **The reliability guide in 10.3 is qualitative,** and should be replaced with measured results as your own testing log grows.
 
@@ -1869,6 +1949,15 @@ if __name__ == "__main__":
 6. Build a personal knowledge base and research template.
 7. Join OSINT communities; participate in public CTF-style OSINT events.
 8. Review legal and ethical frameworks for your jurisdiction regularly.
+
+### 14.6 Surprise Triage Checklist
+- [ ] What exactly was expected, by whom, and when?
+- [ ] Is the outcome confirmed by a primary source or two independent sources?
+- [ ] Could it be old, altered, satirical, spoofed, or AI-generated?
+- [ ] Could it be a data error or a reporting change?
+- [ ] Were there warnings published beforehand?
+- [ ] What may be revised in the next hours or days?
+- [ ] Which of our assumptions failed, and what else depends on them?
 
 ---
 
